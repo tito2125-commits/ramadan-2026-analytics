@@ -1,0 +1,883 @@
+{
+  "الست موناليزا": {
+    "display_name": "الست موناليزا",
+    "config": {
+      "color": "#E91E63",
+      "gradient": "linear-gradient(135deg, #E91E63, #9C27B0)",
+      "icon": "👑",
+      "poster": "images/poster_monalisa.jpg",
+      "channel": "MBC مصر",
+      "genre": "دراما اجتماعية",
+      "country_origin": "مصر"
+    },
+    "summary": {
+      "total_appearances": 1961,
+      "num_countries": 119,
+      "best_rank": 1,
+      "worst_rank": 10,
+      "avg_rank": 3.93,
+      "first_appearance": "2026-02-19",
+      "last_appearance": "2026-03-19"
+    },
+    "period": "2026-02-18 إلى 2026-03-19",
+    "timeline": {
+      "dates": [
+        "2026-02-19",
+        "2026-02-20",
+        "2026-02-21",
+        "2026-02-22",
+        "2026-02-23",
+        "2026-02-24",
+        "2026-02-25",
+        "2026-02-26",
+        "2026-02-27",
+        "2026-02-28",
+        "2026-03-01",
+        "2026-03-02",
+        "2026-03-03",
+        "2026-03-04",
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-07",
+        "2026-03-08",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11",
+        "2026-03-12",
+        "2026-03-13",
+        "2026-03-14",
+        "2026-03-15",
+        "2026-03-16",
+        "2026-03-17",
+        "2026-03-18",
+        "2026-03-19"
+      ],
+      "avg_ranks": [
+        4.77,
+        3.73,
+        3.57,
+        3.77,
+        3.35,
+        3.43,
+        3.33,
+        3.41,
+        3.5,
+        3.5,
+        2.68,
+        2.49,
+        2.94,
+        2.72,
+        2.96,
+        5.85,
+        8.22,
+        8.88,
+        8.77,
+        9.38,
+        9.0,
+        9.22,
+        10.0,
+        7.6,
+        8.33,
+        7.0,
+        5.33,
+        9.0,
+        8.5
+      ],
+      "appearances": [
+        84,
+        109,
+        111,
+        115,
+        110,
+        116,
+        114,
+        116,
+        116,
+        116,
+        115,
+        114,
+        113,
+        114,
+        116,
+        103,
+        58,
+        42,
+        30,
+        13,
+        6,
+        9,
+        2,
+        5,
+        3,
+        5,
+        3,
+        1,
+        2
+      ]
+    },
+    "top_countries": [
+      {
+        "country": "فلسطين",
+        "appearances": 22,
+        "best_rank": 1,
+        "avg_rank": 3.82
+      },
+      {
+        "country": "كينيا",
+        "appearances": 21,
+        "best_rank": 2,
+        "avg_rank": 3.9
+      },
+      {
+        "country": "الأردن",
+        "appearances": 20,
+        "best_rank": 1,
+        "avg_rank": 3.9
+      },
+      {
+        "country": "الكويت",
+        "appearances": 20,
+        "best_rank": 4,
+        "avg_rank": 5.05
+      },
+      {
+        "country": "المغرب",
+        "appearances": 20,
+        "best_rank": 1,
+        "avg_rank": 2.55
+      },
+      {
+        "country": "المكسيك",
+        "appearances": 20,
+        "best_rank": 1,
+        "avg_rank": 3.9
+      },
+      {
+        "country": "تونس",
+        "appearances": 20,
+        "best_rank": 1,
+        "avg_rank": 2.4
+      },
+      {
+        "country": "سوريا",
+        "appearances": 20,
+        "best_rank": 4,
+        "avg_rank": 6.2
+      },
+      {
+        "country": "لبنان",
+        "appearances": 20,
+        "best_rank": 4,
+        "avg_rank": 5.55
+      },
+      {
+        "country": "لوكسمبورغ",
+        "appearances": 20,
+        "best_rank": 1,
+        "avg_rank": 3.6
+      }
+    ],
+    "rank_distribution": {
+      "1": 362,
+      "2": 354,
+      "3": 346,
+      "4": 254,
+      "5": 161,
+      "6": 137,
+      "7": 92,
+      "8": 78,
+      "9": 85,
+      "10": 92
+    },
+    "total_countries": 119
+  },
+  "وننسى اللي كان": {
+    "display_name": "وننسى اللي كان",
+    "config": {
+      "color": "#2196F3",
+      "gradient": "linear-gradient(135deg, #1565C0, #42A5F5)",
+      "icon": "💫",
+      "poster": "images/poster_wennansa.png",
+      "channel": "قناة ON",
+      "genre": "دراما رومانسية",
+      "country_origin": "مصر"
+    },
+    "summary": {
+      "total_appearances": 2881,
+      "num_countries": 118,
+      "best_rank": 1,
+      "worst_rank": 10,
+      "avg_rank": 4.56,
+      "first_appearance": "2026-02-20",
+      "last_appearance": "2026-03-19"
+    },
+    "period": "2026-02-18 إلى 2026-03-19",
+    "timeline": {
+      "dates": [
+        "2026-02-20",
+        "2026-02-21",
+        "2026-02-22",
+        "2026-02-23",
+        "2026-02-24",
+        "2026-02-25",
+        "2026-02-26",
+        "2026-02-27",
+        "2026-02-28",
+        "2026-03-01",
+        "2026-03-02",
+        "2026-03-03",
+        "2026-03-04",
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-07",
+        "2026-03-08",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11",
+        "2026-03-12",
+        "2026-03-13",
+        "2026-03-14",
+        "2026-03-15",
+        "2026-03-16",
+        "2026-03-17",
+        "2026-03-18",
+        "2026-03-19"
+      ],
+      "avg_ranks": [
+        7.62,
+        6.88,
+        6.37,
+        5.86,
+        5.1,
+        5.06,
+        5.36,
+        5.88,
+        5.88,
+        5.62,
+        5.57,
+        4.88,
+        4.95,
+        5.19,
+        4.12,
+        3.81,
+        3.65,
+        3.81,
+        3.93,
+        3.72,
+        3.31,
+        3.77,
+        3.9,
+        3.88,
+        3.82,
+        3.43,
+        3.67,
+        3.89
+      ],
+      "appearances": [
+        8,
+        73,
+        70,
+        92,
+        101,
+        102,
+        103,
+        103,
+        103,
+        100,
+        103,
+        108,
+        111,
+        116,
+        109,
+        115,
+        113,
+        114,
+        114,
+        112,
+        113,
+        114,
+        114,
+        112,
+        114,
+        114,
+        116,
+        114
+      ]
+    },
+    "top_countries": [
+      {
+        "country": "الجزائر",
+        "appearances": 28,
+        "best_rank": 1,
+        "avg_rank": 1.71
+      },
+      {
+        "country": "السودان",
+        "appearances": 28,
+        "best_rank": 1,
+        "avg_rank": 1.64
+      },
+      {
+        "country": "المغرب",
+        "appearances": 28,
+        "best_rank": 1,
+        "avg_rank": 1.82
+      },
+      {
+        "country": "تونس",
+        "appearances": 28,
+        "best_rank": 1,
+        "avg_rank": 1.57
+      },
+      {
+        "country": "كرواتيا",
+        "appearances": 28,
+        "best_rank": 2,
+        "avg_rank": 4.82
+      },
+      {
+        "country": "ليبيا",
+        "appearances": 28,
+        "best_rank": 1,
+        "avg_rank": 2.29
+      },
+      {
+        "country": "مصر",
+        "appearances": 28,
+        "best_rank": 1,
+        "avg_rank": 2.21
+      },
+      {
+        "country": "موريتانيا",
+        "appearances": 28,
+        "best_rank": 1,
+        "avg_rank": 2.14
+      },
+      {
+        "country": "أذربيجان",
+        "appearances": 27,
+        "best_rank": 1,
+        "avg_rank": 3.67
+      },
+      {
+        "country": "أرمينيا",
+        "appearances": 27,
+        "best_rank": 5,
+        "avg_rank": 6.63
+      }
+    ],
+    "rank_distribution": {
+      "1": 251,
+      "2": 301,
+      "3": 486,
+      "4": 539,
+      "5": 414,
+      "6": 303,
+      "7": 224,
+      "8": 142,
+      "9": 134,
+      "10": 87
+    },
+    "total_countries": 118
+  },
+  "حي الجرادية": {
+    "display_name": "حي الجرادية",
+    "config": {
+      "color": "#FF9800",
+      "gradient": "linear-gradient(135deg, #E65100, #FFB300)",
+      "icon": "🏘️",
+      "poster": "images/poster_hayjradia.jpeg",
+      "channel": "MBC",
+      "genre": "كوميدي اجتماعي",
+      "country_origin": "السعودية"
+    },
+    "summary": {
+      "total_appearances": 114,
+      "num_countries": 22,
+      "best_rank": 2,
+      "worst_rank": 10,
+      "avg_rank": 7.05,
+      "first_appearance": "2026-02-19",
+      "last_appearance": "2026-03-19"
+    },
+    "period": "2026-02-18 إلى 2026-03-19",
+    "timeline": {
+      "dates": [
+        "2026-02-19",
+        "2026-02-20",
+        "2026-02-21",
+        "2026-02-22",
+        "2026-02-23",
+        "2026-02-24",
+        "2026-02-25",
+        "2026-02-26",
+        "2026-02-27",
+        "2026-02-28",
+        "2026-03-01",
+        "2026-03-02",
+        "2026-03-03",
+        "2026-03-04",
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-07",
+        "2026-03-08",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11",
+        "2026-03-12",
+        "2026-03-13",
+        "2026-03-14",
+        "2026-03-15",
+        "2026-03-16",
+        "2026-03-17",
+        "2026-03-18",
+        "2026-03-19"
+      ],
+      "avg_ranks": [
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        7.0,
+        6.0,
+        5.0,
+        5.0,
+        5.0,
+        6.0,
+        7.5,
+        6.0,
+        8.0,
+        8.33,
+        8.4,
+        7.67,
+        5.5,
+        6.83,
+        6.12,
+        6.88,
+        7.22,
+        7.57,
+        6.8,
+        6.89,
+        7.0,
+        7.7,
+        7.62
+      ],
+      "appearances": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        5,
+        6,
+        6,
+        6,
+        8,
+        8,
+        9,
+        7,
+        5,
+        9,
+        6,
+        10,
+        8
+      ]
+    },
+    "top_countries": [
+      {
+        "country": "المملكة العربية السعودية",
+        "appearances": 29,
+        "best_rank": 3,
+        "avg_rank": 4.83
+      },
+      {
+        "country": "سنغافورة",
+        "appearances": 12,
+        "best_rank": 2,
+        "avg_rank": 4.58
+      },
+      {
+        "country": "عُمان",
+        "appearances": 12,
+        "best_rank": 7,
+        "avg_rank": 8.58
+      },
+      {
+        "country": "باكستان",
+        "appearances": 11,
+        "best_rank": 3,
+        "avg_rank": 6.73
+      },
+      {
+        "country": "إندونيسيا",
+        "appearances": 8,
+        "best_rank": 6,
+        "avg_rank": 8.88
+      },
+      {
+        "country": "إثيوبيا",
+        "appearances": 7,
+        "best_rank": 6,
+        "avg_rank": 8.71
+      },
+      {
+        "country": "جنوب أفريقيا",
+        "appearances": 6,
+        "best_rank": 6,
+        "avg_rank": 7.83
+      },
+      {
+        "country": "البيرو",
+        "appearances": 4,
+        "best_rank": 8,
+        "avg_rank": 9.25
+      },
+      {
+        "country": "الفلبين",
+        "appearances": 4,
+        "best_rank": 8,
+        "avg_rank": 9.25
+      },
+      {
+        "country": "أفغانستان",
+        "appearances": 3,
+        "best_rank": 8,
+        "avg_rank": 9.33
+      }
+    ],
+    "rank_distribution": {
+      "2": 2,
+      "3": 16,
+      "4": 4,
+      "5": 7,
+      "6": 14,
+      "7": 15,
+      "8": 16,
+      "9": 16,
+      "10": 24
+    },
+    "total_countries": 22
+  },
+  "آخر كلام": {
+    "display_name": "آخر كلام",
+    "config": {
+      "color": "#4CAF50",
+      "gradient": "linear-gradient(135deg, #1B5E20, #66BB6A)",
+      "icon": "🎭",
+      "poster": "images/poster_akherkalam.jpg",
+      "channel": "MBC",
+      "genre": "كوميدي",
+      "country_origin": "السعودية"
+    },
+    "summary": {
+      "total_appearances": 16,
+      "num_countries": 8,
+      "best_rank": 2,
+      "worst_rank": 10,
+      "avg_rank": 7.69,
+      "first_appearance": "2026-03-01",
+      "last_appearance": "2026-03-18"
+    },
+    "period": "2026-02-18 إلى 2026-03-19",
+    "timeline": {
+      "dates": [
+        "2026-03-01",
+        "2026-03-03",
+        "2026-03-04",
+        "2026-03-05",
+        "2026-03-08",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11",
+        "2026-03-17",
+        "2026-03-18"
+      ],
+      "avg_ranks": [
+        8.5,
+        8.0,
+        7.0,
+        5.0,
+        8.0,
+        9.0,
+        9.0,
+        10.0,
+        2.0,
+        6.5
+      ],
+      "appearances": [
+        2,
+        1,
+        1,
+        1,
+        3,
+        1,
+        2,
+        2,
+        1,
+        2
+      ]
+    },
+    "top_countries": [
+      {
+        "country": "ألبانيا",
+        "appearances": 5,
+        "best_rank": 5,
+        "avg_rank": 7.0
+      },
+      {
+        "country": "المملكة العربية السعودية",
+        "appearances": 4,
+        "best_rank": 9,
+        "avg_rank": 9.25
+      },
+      {
+        "country": "إستونيا",
+        "appearances": 2,
+        "best_rank": 2,
+        "avg_rank": 5.5
+      },
+      {
+        "country": "أفغانستان",
+        "appearances": 1,
+        "best_rank": 6,
+        "avg_rank": 6.0
+      },
+      {
+        "country": "أوروغواي",
+        "appearances": 1,
+        "best_rank": 7,
+        "avg_rank": 7.0
+      },
+      {
+        "country": "الأرجنتين",
+        "appearances": 1,
+        "best_rank": 10,
+        "avg_rank": 10.0
+      },
+      {
+        "country": "بوركينا فاسو",
+        "appearances": 1,
+        "best_rank": 10,
+        "avg_rank": 10.0
+      },
+      {
+        "country": "تايوان",
+        "appearances": 1,
+        "best_rank": 7,
+        "avg_rank": 7.0
+      }
+    ],
+    "rank_distribution": {
+      "2": 1,
+      "5": 1,
+      "6": 1,
+      "7": 4,
+      "8": 2,
+      "9": 4,
+      "10": 3
+    },
+    "total_countries": 8
+  },
+  "رحمة 2": {
+    "display_name": "رحمة 2",
+    "config": {
+      "color": "#9C27B0",
+      "gradient": "linear-gradient(135deg, #4A148C, #CE93D8)",
+      "icon": "❤️",
+      "poster": "images/poster_rahma2.jpg",
+      "channel": "MBC5",
+      "genre": "دراما عاطفية",
+      "country_origin": "المغرب"
+    },
+    "summary": {
+      "total_appearances": 231,
+      "num_countries": 19,
+      "best_rank": 1,
+      "worst_rank": 10,
+      "avg_rank": 6.09,
+      "first_appearance": "2026-02-20",
+      "last_appearance": "2026-03-19"
+    },
+    "period": "2026-02-18 إلى 2026-03-19",
+    "timeline": {
+      "dates": [
+        "2026-02-20",
+        "2026-02-21",
+        "2026-02-22",
+        "2026-02-23",
+        "2026-02-24",
+        "2026-02-25",
+        "2026-02-26",
+        "2026-02-27",
+        "2026-02-28",
+        "2026-03-01",
+        "2026-03-02",
+        "2026-03-03",
+        "2026-03-04",
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-07",
+        "2026-03-08",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11",
+        "2026-03-12",
+        "2026-03-13",
+        "2026-03-14",
+        "2026-03-15",
+        "2026-03-16",
+        "2026-03-17",
+        "2026-03-18",
+        "2026-03-19"
+      ],
+      "avg_ranks": [
+        7.0,
+        5.14,
+        4.88,
+        6.5,
+        5.67,
+        5.33,
+        6.25,
+        6.0,
+        6.0,
+        6.33,
+        6.44,
+        6.91,
+        7.0,
+        6.6,
+        6.22,
+        5.56,
+        5.0,
+        5.89,
+        6.22,
+        6.0,
+        6.4,
+        6.89,
+        6.0,
+        5.57,
+        6.5,
+        5.14,
+        6.17,
+        6.14
+      ],
+      "appearances": [
+        5,
+        7,
+        8,
+        10,
+        9,
+        9,
+        8,
+        6,
+        6,
+        9,
+        9,
+        11,
+        10,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9,
+        8,
+        10,
+        9,
+        7,
+        7,
+        8,
+        7,
+        6,
+        7
+      ]
+    },
+    "top_countries": [
+      {
+        "country": "إسبانيا",
+        "appearances": 28,
+        "best_rank": 2,
+        "avg_rank": 3.39
+      },
+      {
+        "country": "إيطاليا",
+        "appearances": 28,
+        "best_rank": 5,
+        "avg_rank": 6.11
+      },
+      {
+        "country": "المغرب",
+        "appearances": 28,
+        "best_rank": 2,
+        "avg_rank": 2.64
+      },
+      {
+        "country": "فرنسا",
+        "appearances": 28,
+        "best_rank": 4,
+        "avg_rank": 4.93
+      },
+      {
+        "country": "بلجيكا",
+        "appearances": 27,
+        "best_rank": 6,
+        "avg_rank": 6.44
+      },
+      {
+        "country": "هولندا",
+        "appearances": 24,
+        "best_rank": 8,
+        "avg_rank": 8.96
+      },
+      {
+        "country": "البرتغال",
+        "appearances": 16,
+        "best_rank": 6,
+        "avg_rank": 8.19
+      },
+      {
+        "country": "لوكسمبورغ",
+        "appearances": 15,
+        "best_rank": 6,
+        "avg_rank": 8.53
+      },
+      {
+        "country": "موناكو",
+        "appearances": 14,
+        "best_rank": 1,
+        "avg_rank": 5.86
+      },
+      {
+        "country": "السنغال",
+        "appearances": 8,
+        "best_rank": 8,
+        "avg_rank": 9.5
+      }
+    ],
+    "rank_distribution": {
+      "1": 1,
+      "2": 19,
+      "3": 26,
+      "4": 26,
+      "5": 25,
+      "6": 35,
+      "7": 22,
+      "8": 23,
+      "9": 28,
+      "10": 26
+    },
+    "total_countries": 19
+  }
+}

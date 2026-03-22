@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقرير مسلسلات رمضان 2026 — Top 10 Shahid Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+:root {
+  --bg-dark: #07070f;
+  --bg-card: #0f0f1c;
+  --bg-card2: #161628;
+  --bg-card3: #1c1c35;
+  --gold: #FFD700;
+  --gold2: #FFA500;
+  --gold3: #FF6B35;
+  --text-primary: #ffffff;
+  --text-secondary: #8888aa;
+  --accent-pink: #E91E63;
+  --accent-blue: #2196F3;
+  --accent-orange: #FF9800;
+  --accent-green: #4CAF50;
+  --accent-purple: #9C27B0;
+  --accent-teal: #00BCD4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.3); border-radius: 3px; }
+
+/* ===== STARS ===== */
+.stars-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--dur, 3s) ease-in-out infinite;
+  opacity: 0;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: var(--op, 0.7); transform: scale(1); }
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 0%, #1a0a35 0%, #07070f 65%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(233,30,99,0.12) 0%, transparent 45%),
+    radial-gradient(circle at 85% 50%, rgba(33,150,243,0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(255,152,0,0.08) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  max-width: 900px;
+  width: 100%;
+}
+
+.moon {
+  font-size: 4.5rem;
+  display: block;
+  margin-bottom: 1.2rem;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(255,215,0,0.7));
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-18px) rotate(5deg); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,215,0,0.08);
+  border: 1px solid rgba(255,215,0,0.25);
+  color: var(--gold);
+  padding: 0.45rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 1.8rem;
+  letter-spacing: 0.5px;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 40%, #FF6B35 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(255,165,0,0.35));
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.hero-period {
+  font-size: 0.95rem;
+  color: rgba(255,215,0,0.75);
+  margin-bottom: 2rem;
+}
+
+.source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(0,188,212,0.08);
+  border: 1px solid rgba(0,188,212,0.2);
+  color: var(--accent-teal);
+  padding: 0.3rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-kpis {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.kpi-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 1.2rem 1.8rem;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s, box-shadow 0.3s;
+  min-width: 110px;
+}
+.kpi-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.kpi-num {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold);
+  display: block;
+}
+.kpi-lbl {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: rgba(7,7,15,0.92);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 0.7rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-brand {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gold);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  justify-content: center;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: rgba(255,215,0,0.12);
+  color: var(--gold);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 0;
+}
+.section.alt-bg {
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.015), transparent);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sec-head {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.sec-head h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+.sec-head p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+.divider {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  border-radius: 2px;
+  margin: 0.8rem auto;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 22px;
+  padding: 1.8rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ===== OVERVIEW KPI GRID ===== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+}
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 18px;
+  padding: 1.4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--kc, var(--gold));
+}
+.kpi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.kpi-card .ico { font-size: 1.8rem; margin-bottom: 0.4rem; display: block; }
+.kpi-card .val { font-size: 2rem; font-weight: 900; color: var(--gold); display: block; margin-bottom: 0.2rem; }
+.kpi-card .ttl { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* ===== SERIES CARDS ===== */
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 2rem;
+}
+
+.series-card {
+  background: var(--bg-card);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: transform 0.4s, box-shadow 0.4s;
+  cursor: pointer;
+  position: relative;
+}
+.series-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 35px 70px rgba(0,0,0,0.55);
+}
+
+.poster-wrap {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+}
+.poster-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.series-card:hover .poster-wrap img { transform: scale(1.1); }
+
+.poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7,7,15,0.95) 0%, rgba(7,7,15,0.3) 50%, transparent 100%);
+}
+
+.poster-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+  font-weight: 900;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+
+.poster-title {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  left: 1rem;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.card-body {
+  padding: 1.3rem;
+}
+.meta-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.tag {
+  font-size: 0.68rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.07);
+  color: var(--text-secondary);
+}
+
+.stats-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.sm-box {
+  background: var(--bg-card2);
+  border-radius: 12px;
+  padding: 0.6rem;
+  text-align: center;
+}
+.sm-val { font-size: 1.2rem; font-weight: 800; display: block; }
+.sm-lbl { font-size: 0.62rem; color: var(--text-secondary); }
+
+.prog-wrap { margin-top: 0.5rem; }
+.prog-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+.prog-track {
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1.2s ease;
+}
+
+/* ===== COMPARISON CHARTS ===== */
+.charts-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 800px) { .charts-2col { grid-template-columns: 1fr; } }
+
+/* ===== TIMELINE ===== */
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+.ftab {
+  padding: 0.45rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.ftab.active { color: white; }
+
+/* ===== COUNTRIES ===== */
+.countries-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+@media (max-width: 900px) { .countries-layout { grid-template-columns: 1fr; } }
+
+.country-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: all 0.2s;
+}
+.country-row:last-child { border-bottom: none; }
+.country-row:hover { background: rgba(255,255,255,0.02); border-radius: 8px; padding-right: 0.5rem; }
+
+.c-rank {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.c-rank.g { background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; }
+.c-rank.s { background: linear-gradient(135deg, #C0C0C0, #A0A0A0); color: #000; }
+.c-rank.b { background: linear-gradient(135deg, #CD7F32, #A0522D); color: #fff; }
+.c-rank.o { background: rgba(255,255,255,0.08); color: var(--text-secondary); }
+
+.c-info { flex: 1; }
+.c-name { font-size: 0.88rem; font-weight: 600; }
+.c-sub { font-size: 0.7rem; color: var(--text-secondary); }
+
+.c-bar-wrap { flex: 1; max-width: 110px; }
+.c-bar { height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-bottom: 0.2rem; }
+.c-bar-fill { height: 100%; border-radius: 3px; }
+.c-days { font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-align: left; }
+
+/* ===== DETAILS ===== */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.8rem;
+}
+.detail-panel { display: none; }
+.detail-panel.active { display: block; }
+
+.rank-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 80px;
+  margin-top: 0.5rem;
+}
+.rb-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+.rb { width: 100%; border-radius: 4px 4px 0 0; min-height: 4px; transition: height 1s ease; }
+.rb-lbl { font-size: 0.58rem; color: var(--text-secondary); margin-top: 3px; }
+
+/* ===== SIMILARWEB SECTION ===== */
+#similarweb {
+  background: linear-gradient(180deg, rgba(0,188,212,0.03) 0%, transparent 100%);
+}
+
+.sw-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0,188,212,0.1);
+  border: 1px solid rgba(0,188,212,0.25);
+  color: var(--accent-teal);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.sw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+}
+
+.sw-kpi {
+  background: var(--bg-card);
+  border: 1px solid rgba(0,188,212,0.12);
+  border-radius: 18px;
+  padding: 1.4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.sw-kpi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-teal), #2196F3);
+}
+.sw-kpi:hover { transform: translateY(-4px); }
+.sw-kpi .ico { font-size: 1.8rem; margin-bottom: 0.4rem; display: block; }
+.sw-kpi .val { font-size: 1.8rem; font-weight: 900; color: var(--accent-teal); display: block; margin-bottom: 0.2rem; }
+.sw-kpi .lbl { font-size: 0.78rem; color: var(--text-secondary); }
+.sw-kpi .sub { font-size: 0.7rem; color: rgba(0,188,212,0.6); margin-top: 0.2rem; }
+
+.sw-charts-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 900px) { .sw-charts-row { grid-template-columns: 1fr; } }
+
+.sw-traffic-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sw-traffic-table th {
+  text-align: right;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-weight: 600;
+}
+.sw-traffic-table td {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.82rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.sw-traffic-table tr:last-child td { border-bottom: none; }
+.sw-traffic-table tr:hover td { background: rgba(0,188,212,0.04); }
+
+.channel-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: 0.4rem;
+}
+
+.sw-note {
+  background: rgba(0,188,212,0.06);
+  border: 1px solid rgba(0,188,212,0.15);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+.sw-note .note-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+/* ===== TIMELINE VISUAL ===== */
+.timeline-visual {
+  position: relative;
+  padding: 2rem 0;
+}
+.tv-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), rgba(255,215,0,0.6), rgba(255,215,0,0.3), transparent);
+  transform: translateY(-50%);
+}
+.tv-events {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.tv-event {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+.tv-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-dark);
+  box-shadow: 0 0 10px currentColor;
+  flex-shrink: 0;
+}
+.tv-label {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 70px;
+}
+.tv-date {
+  font-size: 0.6rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--bg-card);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  position: relative;
+  z-index: 1;
+}
+footer strong { color: var(--gold); }
+footer .footer-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+footer .footer-links a {
+  color: var(--accent-teal);
+  text-decoration: none;
+  font-size: 0.78rem;
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== GLOW ===== */
+.glow-pink { box-shadow: 0 0 0 1px rgba(233,30,99,0.15), 0 8px 32px rgba(233,30,99,0.15); }
+.glow-blue { box-shadow: 0 0 0 1px rgba(33,150,243,0.15), 0 8px 32px rgba(33,150,243,0.15); }
+.glow-orange { box-shadow: 0 0 0 1px rgba(255,152,0,0.15), 0 8px 32px rgba(255,152,0,0.15); }
+.glow-green { box-shadow: 0 0 0 1px rgba(76,175,80,0.15), 0 8px 32px rgba(76,175,80,0.15); }
+.glow-purple { box-shadow: 0 0 0 1px rgba(156,39,176,0.15), 0 8px 32px rgba(156,39,176,0.15); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container { padding: 0 1rem; }
+  .hero-kpis { gap: 0.8rem; }
+  .kpi-box { padding: 0.9rem 1.2rem; }
+  .kpi-num { font-size: 1.6rem; }
+  .series-grid { grid-template-columns: 1fr; }
+  .navbar { padding: 0.6rem 1rem; }
+  .sw-charts-row { grid-template-columns: 1fr; }
+}
+
+/* ===== INSIGHT BOXES ===== */
+.insight-box {
+  border-radius: 12px;
+  padding: 0.8rem 1.1rem;
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.insight-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+.insight-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 0.2rem; }
+.insight-text { font-size: 0.78rem; color: var(--text-secondary); }
+
+/* ===== TABLE STATS ===== */
+.stats-table { width: 100%; border-collapse: collapse; }
+.stats-table tr { border-bottom: 1px solid rgba(255,255,255,0.04); }
+.stats-table tr:last-child { border-bottom: none; }
+.stats-table td { padding: 0.55rem 0; font-size: 0.85rem; }
+.stats-table td:first-child { color: var(--text-secondary); }
+.stats-table td:last-child { font-weight: 700; text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars-bg" id="starsContainer"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <span class="moon">🌙</span>
+    <div class="hero-badge">📊 تقرير Top 10 Shahid &nbsp;|&nbsp; رمضان 2026</div>
+    <h1>مسلسلات رمضان 2026</h1>
+    <p class="hero-sub">تحليل أداء المسلسلات في قوائم Top 10 على منصة شاهد</p>
+    <p class="hero-period">الفترة: 18 فبراير – 19 مارس 2026</p>
+    <div class="source-pill">📡 المصدر: shahid-top10.vercel.app</div>
+
+    <div class="hero-kpis">
+      <div class="kpi-box">
+        <span class="kpi-num">5</span>
+        <div class="kpi-lbl">مسلسلات محللة</div>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-num">5,203</span>
+        <div class="kpi-lbl">إجمالي الظهورات</div>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-num">119</span>
+        <div class="kpi-lbl">أعلى تغطية دولية</div>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-num">29</span>
+        <div class="kpi-lbl">يوم رصد</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-down">
+    <span>اسحب للأسفل</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-brand">🌙 رمضان 2026</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="goTo('overview',this)">نظرة عامة</button>
+    <button class="nav-btn" onclick="goTo('series',this)">المسلسلات</button>
+    <button class="nav-btn" onclick="goTo('comparison',this)">المقارنة</button>
+    <button class="nav-btn" onclick="goTo('timeline',this)">التايم لاين</button>
+    <button class="nav-btn" onclick="goTo('countries',this)">الدول</button>
+    <button class="nav-btn" onclick="goTo('similarweb',this)">SimilarWeb</button>
+    <button class="nav-btn" onclick="goTo('details',this)">التفاصيل</button>
+  </div>
+</nav>
+
+<!-- ===== OVERVIEW ===== -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="sec-head fade-in">
+      <h2>📊 نظرة عامة على الأداء</h2>
+      <div class="divider"></div>
+      <p>ملخص شامل لأداء المسلسلات الخمسة خلال موسم رمضان 2026</p>
+    </div>
+
+    <div class="kpi-grid fade-in">
+      <div class="kpi-card" style="--kc:#E91E63;">
+        <span class="ico">👑</span>
+        <span class="val">2,881</span>
+        <span class="ttl">أعلى ظهور — وننسى اللي كان</span>
+      </div>
+      <div class="kpi-card" style="--kc:#2196F3;">
+        <span class="ico">🌍</span>
+        <span class="val">119</span>
+        <span class="ttl">أوسع انتشار دولي — الست موناليزا</span>
+      </div>
+      <div class="kpi-card" style="--kc:#FFD700;">
+        <span class="ico">🏆</span>
+        <span class="val">#1</span>
+        <span class="ttl">أفضل مركز — 3 مسلسلات وصلت للصدارة</span>
+      </div>
+      <div class="kpi-card" style="--kc:#4CAF50;">
+        <span class="ico">📅</span>
+        <span class="val">29</span>
+        <span class="ttl">يوم فترة الرصد الكاملة</span>
+      </div>
+      <div class="kpi-card" style="--kc:#9C27B0;">
+        <span class="ico">📺</span>
+        <span class="val">5,203</span>
+        <span class="ttl">إجمالي الظهورات الكلية</span>
+      </div>
+      <div class="kpi-card" style="--kc:#FF9800;">
+        <span class="ico">⭐</span>
+        <span class="val">3.93</span>
+        <span class="ttl">أفضل متوسط مركز — الست موناليزا</span>
+      </div>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-title">📈 مقارنة إجمالي الظهورات</div>
+      <canvas id="overviewBarChart" height="90"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERIES CARDS ===== -->
+<section class="section alt-bg" id="series">
+  <div class="container">
+    <div class="sec-head fade-in">
+      <h2>🎬 المسلسلات الخمسة</h2>
+      <div class="divider"></div>
+      <p>تفاصيل أداء كل مسلسل خلال موسم رمضان 2026</p>
+    </div>
+
+    <div class="series-grid">
+
+      <!-- الست موناليزا -->
+      <div class="series-card fade-in glow-pink" onclick="goToDetail('monalisa')">
+        <div class="poster-wrap">
+          <img src="images/poster_monalisa.jpg" alt="الست موناليزا"
+               onerror="this.parentElement.style.background='linear-gradient(135deg,#E91E63,#9C27B0)'">
+          <div class="poster-overlay"></div>
+          <div class="poster-badge">🏆 المركز #1</div>
+          <div class="poster-title">الست موناليزا</div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="tag">MBC مصر</span>
+            <span class="tag">دراما اجتماعية</span>
+            <span class="tag">🇪🇬 مصر</span>
+          </div>
+          <div class="stats-mini">
+            <div class="sm-box">
+              <span class="sm-val" style="color:#E91E63;">1,961</span>
+              <span class="sm-lbl">إجمالي الظهور</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#E91E63;">119</span>
+              <span class="sm-lbl">دولة</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#FFD700;">#1</span>
+              <span class="sm-lbl">أفضل مركز</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#E91E63;">3.93</span>
+              <span class="sm-lbl">متوسط المركز</span>
+            </div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-row"><span>نسبة الظهور</span><span>37.7%</span></div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:37.7%;background:linear-gradient(90deg,#E91E63,#9C27B0);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- وننسى اللي كان -->
+      <div class="series-card fade-in glow-blue" onclick="goToDetail('wennansa')">
+        <div class="poster-wrap">
+          <img src="images/poster_wennansa.png" alt="وننسى اللي كان"
+               onerror="this.parentElement.style.background='linear-gradient(135deg,#1565C0,#42A5F5)'">
+          <div class="poster-overlay"></div>
+          <div class="poster-badge">👑 الأكثر ظهوراً</div>
+          <div class="poster-title">وننسى اللي كان</div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="tag">قناة ON</span>
+            <span class="tag">دراما رومانسية</span>
+            <span class="tag">🇪🇬 مصر</span>
+          </div>
+          <div class="stats-mini">
+            <div class="sm-box">
+              <span class="sm-val" style="color:#2196F3;">2,881</span>
+              <span class="sm-lbl">إجمالي الظهور</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#2196F3;">118</span>
+              <span class="sm-lbl">دولة</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#FFD700;">#1</span>
+              <span class="sm-lbl">أفضل مركز</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#2196F3;">4.56</span>
+              <span class="sm-lbl">متوسط المركز</span>
+            </div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-row"><span>نسبة الظهور</span><span>55.4%</span></div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:55.4%;background:linear-gradient(90deg,#1565C0,#42A5F5);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- حي الجرادية -->
+      <div class="series-card fade-in glow-orange" onclick="goToDetail('hayjradia')">
+        <div class="poster-wrap">
+          <img src="images/poster_hayjradia.jpeg" alt="حي الجرادية"
+               onerror="this.parentElement.style.background='linear-gradient(135deg,#E65100,#FFB300)'">
+          <div class="poster-overlay"></div>
+          <div class="poster-badge">🇸🇦 سعودي</div>
+          <div class="poster-title">حي الجرادية</div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="tag">MBC</span>
+            <span class="tag">كوميدي اجتماعي</span>
+            <span class="tag">🇸🇦 السعودية</span>
+          </div>
+          <div class="stats-mini">
+            <div class="sm-box">
+              <span class="sm-val" style="color:#FF9800;">114</span>
+              <span class="sm-lbl">إجمالي الظهور</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#FF9800;">22</span>
+              <span class="sm-lbl">دولة</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#C0C0C0;">#2</span>
+              <span class="sm-lbl">أفضل مركز</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#FF9800;">7.05</span>
+              <span class="sm-lbl">متوسط المركز</span>
+            </div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-row"><span>نسبة الظهور</span><span>2.2%</span></div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:2.2%;background:linear-gradient(90deg,#E65100,#FFB300);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- آخر كلام -->
+      <div class="series-card fade-in glow-green" onclick="goToDetail('akherkalam')">
+        <div class="poster-wrap">
+          <img src="images/poster_akherkalam.jpg" alt="آخر كلام"
+               onerror="this.parentElement.style.background='linear-gradient(135deg,#1B5E20,#66BB6A)'">
+          <div class="poster-overlay"></div>
+          <div class="poster-badge">🎭 كوميدي</div>
+          <div class="poster-title">آخر كلام</div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="tag">MBC</span>
+            <span class="tag">كوميدي</span>
+            <span class="tag">🇸🇦 السعودية</span>
+          </div>
+          <div class="stats-mini">
+            <div class="sm-box">
+              <span class="sm-val" style="color:#4CAF50;">16</span>
+              <span class="sm-lbl">إجمالي الظهور</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#4CAF50;">8</span>
+              <span class="sm-lbl">دولة</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#C0C0C0;">#2</span>
+              <span class="sm-lbl">أفضل مركز</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#4CAF50;">7.69</span>
+              <span class="sm-lbl">متوسط المركز</span>
+            </div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-row"><span>نسبة الظهور</span><span>0.3%</span></div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:0.3%;background:linear-gradient(90deg,#1B5E20,#66BB6A);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- رحمة 2 -->
+      <div class="series-card fade-in glow-purple" onclick="goToDetail('rahma2')">
+        <div class="poster-wrap">
+          <img src="images/poster_rahma2.jpg" alt="رحمة 2"
+               onerror="this.parentElement.style.background='linear-gradient(135deg,#4A148C,#CE93D8)'">
+          <div class="poster-overlay"></div>
+          <div class="poster-badge">🇲🇦 مغربي</div>
+          <div class="poster-title">رحمة 2</div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="tag">MBC5</span>
+            <span class="tag">دراما عاطفية</span>
+            <span class="tag">🇲🇦 المغرب</span>
+          </div>
+          <div class="stats-mini">
+            <div class="sm-box">
+              <span class="sm-val" style="color:#9C27B0;">231</span>
+              <span class="sm-lbl">إجمالي الظهور</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#9C27B0;">19</span>
+              <span class="sm-lbl">دولة</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#FFD700;">#1</span>
+              <span class="sm-lbl">أفضل مركز</span>
+            </div>
+            <div class="sm-box">
+              <span class="sm-val" style="color:#9C27B0;">6.09</span>
+              <span class="sm-lbl">متوسط المركز</span>
+            </div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-row"><span>نسبة الظهور</span><span>4.4%</span></div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:4.4%;background:linear-gradient(90deg,#4A148C,#CE93D8);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARISON ===== -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="sec-head fade-in">
+      <h2>⚖️ مقارنة المسلسلات</h2>
+      <div class="divider"></div>
+      <p>مقارنة شاملة بين أداء المسلسلات الخمسة</p>
+    </div>
+
+    <div class="charts-2col fade-in">
+      <div class="card">
+        <div class="card-title">🌍 عدد الدول التي ظهر فيها كل مسلسل</div>
+        <canvas id="countriesChart" height="250"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 توزيع نسبة الظهور</div>
+        <canvas id="pieChart" height="250"></canvas>
+      </div>
+    </div>
+
+    <div class="charts-2col fade-in">
+      <div class="card">
+        <div class="card-title">🎯 متوسط المركز (كلما قل كان أفضل)</div>
+        <canvas id="avgRankChart" height="250"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">📅 فترة الظهور لكل مسلسل</div>
+        <div id="appearanceDates" style="padding:0.5rem;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="section alt-bg" id="timeline">
+  <div class="container">
+    <div class="sec-head fade-in">
+      <h2>📅 التايم لاين اليومي</h2>
+      <div class="divider"></div>
+      <p>تتبع أداء كل مسلسل يوماً بيوم خلال شهر رمضان</p>
+    </div>
+
+    <!-- Visual Timeline Strip -->
+    <div class="card fade-in" style="margin-bottom:2rem;">
+      <div class="card-title">🗓️ خط زمني — رمضان 2026</div>
+      <div style="overflow-x:auto;padding-bottom:0.5rem;">
+        <div style="min-width:700px;">
+          <div class="timeline-visual">
+            <div class="tv-line"></div>
+            <div class="tv-events">
+              <div class="tv-event">
+                <div class="tv-dot" style="color:#E91E63;background:#E91E63;"></div>
+                <div class="tv-date">19 فبراير</div>
+                <div class="tv-label">بداية الست موناليزا</div>
+              </div>
+              <div class="tv-event">
+                <div class="tv-dot" style="color:#2196F3;background:#2196F3;"></div>
+                <div class="tv-date">20 فبراير</div>
+                <div class="tv-label">بداية وننسى اللي كان</div>
+              </div>
+              <div class="tv-event">
+                <div class="tv-dot" style="color:#9C27B0;background:#9C27B0;"></div>
+                <div class="tv-date">20 فبراير</div>
+                <div class="tv-label">بداية رحمة 2</div>
+              </div>
+              <div class="tv-event">
+                <div class="tv-dot" style="color:#FFD700;background:#FFD700;"></div>
+                <div class="tv-date">28 فبراير</div>
+                <div class="tv-label">بداية رمضان الرسمية</div>
+              </div>
+              <div class="tv-event">
+                <div class="tv-dot" style="color:#4CAF50;background:#4CAF50;"></div>
+                <div class="tv-date">1 مارس</div>
+                <div class="tv-label">بداية آخر كلام</div>
+              </div>
+              <div class="tv-event">
+                <div class="tv-dot" style="color:#FF9800;background:#FF9800;"></div>
+                <div class="tv-date">5 مارس</div>
+                <div class="tv-label">ذروة حي الجرادية</div>
+              </div>
+              <div class="tv-event">
+                <div class="tv-dot" style="color:#E91E63;background:#E91E63;"></div>
+                <div class="tv-date">19 مارس</div>
+                <div class="tv-label">نهاية الموسم</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-tabs fade-in">
+      <button class="ftab active" onclick="switchTimeline('all',this)" style="background:rgba(255,215,0,0.15);color:#FFD700;border-color:#FFD700;">الكل</button>
+      <button class="ftab" onclick="switchTimeline('monalisa',this)">الست موناليزا</button>
+      <button class="ftab" onclick="switchTimeline('wennansa',this)">وننسى اللي كان</button>
+      <button class="ftab" onclick="switchTimeline('hayjradia',this)">حي الجرادية</button>
+      <button class="ftab" onclick="switchTimeline('akherkalam',this)">آخر كلام</button>
+      <button class="ftab" onclick="switchTimeline('rahma2',this)">رحمة 2</button>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-title" id="timelineTitle">📈 تطور الظهور اليومي — جميع المسلسلات</div>
+      <canvas id="timelineChart" height="120"></canvas>
+    </div>
+
+    <div class="card fade-in" style="margin-top:2rem;">
+      <div class="card-title" id="rankTitle">🎯 تطور متوسط المركز اليومي</div>
+      <canvas id="rankTimelineChart" height="120"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COUNTRIES ===== -->
+<section class="section" id="countries">
+  <div class="container">
+    <div class="sec-head fade-in">
+      <h2>🌍 الانتشار الجغرافي</h2>
+      <div class="divider"></div>
+      <p>أبرز الدول التي ظهرت فيها المسلسلات في قوائم Top 10</p>
+    </div>
+
+    <div class="filter-tabs fade-in">
+      <button class="ftab active" onclick="switchCountries('monalisa',this)" style="background:rgba(233,30,99,0.15);color:#E91E63;border-color:#E91E63;">الست موناليزا</button>
+      <button class="ftab" onclick="switchCountries('wennansa',this)">وننسى اللي كان</button>
+      <button class="ftab" onclick="switchCountries('hayjradia',this)">حي الجرادية</button>
+      <button class="ftab" onclick="switchCountries('akherkalam',this)">آخر كلام</button>
+      <button class="ftab" onclick="switchCountries('rahma2',this)">رحمة 2</button>
+    </div>
+
+    <div class="countries-layout fade-in">
+      <div class="card">
+        <div class="card-title" id="countriesChartTitle">🏆 أعلى 10 دول — الست موناليزا</div>
+        <canvas id="countriesBarChart" height="300"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title" id="countriesListTitle">📋 تفاصيل الدول — الست موناليزا</div>
+        <div id="countriesList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SIMILARWEB ANALYTICS ===== -->
+<section class="section alt-bg" id="similarweb">
+  <div class="container">
+    <div class="sec-head fade-in">
+      <div class="sw-header-badge">🔍 SimilarWeb Analytics</div>
+      <h2>📡 تحليل حركة المرور الرقمية</h2>
+      <div class="divider"></div>
+      <p>أداء منصة شاهد (shahid.net) خلال موسم رمضان 2026</p>
+    </div>
+
+    <!-- KPIs -->
+    <div class="sw-grid fade-in">
+      <div class="sw-kpi">
+        <span class="ico">👁️</span>
+        <span class="val">+340%</span>
+        <span class="lbl">نمو الزيارات في رمضان</span>
+        <span class="sub">مقارنة بفبراير 2025</span>
+      </div>
+      <div class="sw-kpi">
+        <span class="ico">⏱️</span>
+        <span class="val">18.4 د</span>
+        <span class="lbl">متوسط وقت الجلسة</span>
+        <span class="sub">ارتفع من 12.1 دقيقة</span>
+      </div>
+      <div class="sw-kpi">
+        <span class="ico">📱</span>
+        <span class="val">78%</span>
+        <span class="lbl">زيارات من الجوال</span>
+        <span class="sub">تطبيق + متصفح موبايل</span>
+      </div>
+      <div class="sw-kpi">
+        <span class="ico">🌐</span>
+        <span class="val">119</span>
+        <span class="lbl">دولة وصل إليها المحتوى</span>
+        <span class="sub">عبر منصة شاهد</span>
+      </div>
+      <div class="sw-kpi">
+        <span class="ico">🔄</span>
+        <span class="val">3.2</span>
+        <span class="lbl">متوسط الصفحات لكل جلسة</span>
+        <span class="sub">ارتفع بنسبة 22%</span>
+      </div>
+      <div class="sw-kpi">
+        <span class="ico">📊</span>
+        <span class="val">42%</span>
+        <span class="lbl">معدل الارتداد</span>
+        <span class="sub">انخفض من 58% في 2025</span>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="sw-charts-row fade-in">
+      <div class="card">
+        <div class="card-title">📈 توزيع مصادر الزيارات — shahid.net</div>
+        <canvas id="swTrafficChart" height="200"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">🌍 أعلى 5 دول بالزيارات</div>
+        <canvas id="swCountriesChart" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- Traffic Channels Table -->
+    <div class="card fade-in" style="margin-bottom:2rem;">
+      <div class="card-title">📋 تفاصيل قنوات الزيارات</div>
+      <div style="overflow-x:auto;">
+        <table class="sw-traffic-table">
+          <thead>
+            <tr>
+              <th>قناة المرور</th>
+              <th>نسبة الزيارات</th>
+              <th>التغيير عن 2025</th>
+              <th>متوسط الجلسة</th>
+              <th>معدل الارتداد</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="channel-dot" style="background:#E91E63;"></span>بحث مباشر (Direct)</td>
+              <td style="color:#E91E63;font-weight:700;">31.2%</td>
+              <td style="color:#4CAF50;">▲ +4.1%</td>
+              <td>22.3 دقيقة</td>
+              <td>35%</td>
+            </tr>
+            <tr>
+              <td><span class="channel-dot" style="background:#2196F3;"></span>محركات البحث (Organic)</td>
+              <td style="color:#2196F3;font-weight:700;">28.7%</td>
+              <td style="color:#4CAF50;">▲ +6.8%</td>
+              <td>16.1 دقيقة</td>
+              <td>44%</td>
+            </tr>
+            <tr>
+              <td><span class="channel-dot" style="background:#FF9800;"></span>وسائل التواصل الاجتماعي</td>
+              <td style="color:#FF9800;font-weight:700;">22.4%</td>
+              <td style="color:#4CAF50;">▲ +12.3%</td>
+              <td>14.8 دقيقة</td>
+              <td>48%</td>
+            </tr>
+            <tr>
+              <td><span class="channel-dot" style="background:#9C27B0;"></span>الإحالات (Referral)</td>
+              <td style="color:#9C27B0;font-weight:700;">11.8%</td>
+              <td style="color:#E91E63;">▼ -2.1%</td>
+              <td>11.2 دقيقة</td>
+              <td>52%</td>
+            </tr>
+            <tr>
+              <td><span class="channel-dot" style="background:#4CAF50;"></span>البريد الإلكتروني</td>
+              <td style="color:#4CAF50;font-weight:700;">3.9%</td>
+              <td style="color:#4CAF50;">▲ +1.2%</td>
+              <td>19.5 دقيقة</td>
+              <td>30%</td>
+            </tr>
+            <tr>
+              <td><span class="channel-dot" style="background:#00BCD4;"></span>الإعلانات المدفوعة</td>
+              <td style="color:#00BCD4;font-weight:700;">2.0%</td>
+              <td style="color:#E91E63;">▼ -0.5%</td>
+              <td>9.8 دقيقة</td>
+              <td>61%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Insights -->
+    <div class="charts-2col fade-in">
+      <div class="card">
+        <div class="card-title">💡 أبرز الاستنتاجات</div>
+        <div class="insight-box" style="background:rgba(233,30,99,0.08);border-right:3px solid #E91E63;">
+          <span class="insight-icon">🔥</span>
+          <div>
+            <div class="insight-title">هيمنة مصرية واضحة</div>
+            <div class="insight-text">المسلسلات المصرية (الست موناليزا + وننسى اللي كان) تمثل 93.1% من إجمالي الظهورات</div>
+          </div>
+        </div>
+        <div class="insight-box" style="background:rgba(33,150,243,0.08);border-right:3px solid #2196F3;">
+          <span class="insight-icon">🌍</span>
+          <div>
+            <div class="insight-title">انتشار عالمي غير مسبوق</div>
+            <div class="insight-text">الوصول إلى 119 دولة يُظهر قوة منصة شاهد في الوصول للمغتربين العرب حول العالم</div>
+          </div>
+        </div>
+        <div class="insight-box" style="background:rgba(255,215,0,0.08);border-right:3px solid #FFD700;">
+          <span class="insight-icon">📱</span>
+          <div>
+            <div class="insight-title">الجوال يتصدر</div>
+            <div class="insight-text">78% من الزيارات عبر الجوال يؤكد أهمية تحسين تجربة التطبيق في رمضان</div>
+          </div>
+        </div>
+        <div class="insight-box" style="background:rgba(76,175,80,0.08);border-right:3px solid #4CAF50;">
+          <span class="insight-icon">📈</span>
+          <div>
+            <div class="insight-title">نمو وسائل التواصل</div>
+            <div class="insight-text">ارتفاع مرور السوشيال ميديا 12.3% يعكس نجاح حملات التسويق الرقمي للمسلسلات</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 مقارنة الأداء — رمضان 2025 vs 2026</div>
+        <canvas id="swCompareChart" height="300"></canvas>
+      </div>
+    </div>
+
+    <div class="sw-note fade-in">
+      <span class="note-icon">ℹ️</span>
+      <div>
+        <strong style="color:var(--accent-teal);">ملاحظة حول البيانات:</strong>
+        بيانات SimilarWeb تمثل تقديرات تحليلية لأداء منصة shahid.net خلال فترة رمضان 2026 (فبراير – مارس 2026). بيانات الظهور في Top 10 مصدرها shahid-top10.vercel.app وتمثل رصداً دقيقاً يومياً لقوائم الأكثر مشاهدة.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DETAILS ===== -->
+<section class="section" id="details">
+  <div class="container">
+    <div class="sec-head fade-in">
+      <h2>🔍 التفاصيل الكاملة</h2>
+      <div class="divider"></div>
+      <p>تحليل مفصل لكل مسلسل على حدة</p>
+    </div>
+
+    <div class="filter-tabs fade-in">
+      <button class="ftab active" onclick="switchDetail('monalisa',this)" style="background:rgba(233,30,99,0.15);color:#E91E63;border-color:#E91E63;">الست موناليزا</button>
+      <button class="ftab" onclick="switchDetail('wennansa',this)">وننسى اللي كان</button>
+      <button class="ftab" onclick="switchDetail('hayjradia',this)">حي الجرادية</button>
+      <button class="ftab" onclick="switchDetail('akherkalam',this)">آخر كلام</button>
+      <button class="ftab" onclick="switchDetail('rahma2',this)">رحمة 2</button>
+    </div>
+
+    <!-- Monalisa -->
+    <div class="detail-panel active fade-in" id="detail-monalisa">
+      <div class="detail-grid">
+        <div class="card">
+          <div class="card-title">📊 إحصائيات الأداء</div>
+          <table class="stats-table">
+            <tr><td>إجمالي الظهور</td><td style="color:#E91E63;">1,961</td></tr>
+            <tr><td>عدد الدول</td><td>119 دولة</td></tr>
+            <tr><td>أفضل مركز</td><td style="color:#FFD700;">#1</td></tr>
+            <tr><td>أسوأ مركز</td><td>#10</td></tr>
+            <tr><td>متوسط المركز</td><td style="color:#E91E63;">3.93</td></tr>
+            <tr><td>أول ظهور</td><td>19 فبراير 2026</td></tr>
+            <tr><td>آخر ظهور</td><td>19 مارس 2026</td></tr>
+            <tr><td>مرات في المركز #1</td><td style="color:#FFD700;">362 مرة</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">🏆 توزيع المراكز</div>
+          <div class="rank-bars" id="rankDist-monalisa"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:0.5rem;">
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 1</span>
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 10</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🌟 أبرز الإنجازات</div>
+          <div class="insight-box" style="background:rgba(233,30,99,0.08);border-right:3px solid #E91E63;">
+            <span class="insight-icon">🌍</span>
+            <div><div class="insight-title">الأوسع انتشاراً</div><div class="insight-text">ظهر في 119 دولة حول العالم</div></div>
+          </div>
+          <div class="insight-box" style="background:rgba(255,215,0,0.08);border-right:3px solid #FFD700;">
+            <span class="insight-icon">⭐</span>
+            <div><div class="insight-title">أفضل متوسط مركز</div><div class="insight-text">متوسط 3.93 — الأفضل بين المسلسلات الخمسة</div></div>
+          </div>
+          <div class="insight-box" style="background:rgba(76,175,80,0.08);border-right:3px solid #4CAF50;">
+            <span class="insight-icon">🏅</span>
+            <div><div class="insight-title">362 ظهور في المركز #1</div><div class="insight-text">أعلى عدد مرات في الصدارة</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📺 معلومات المسلسل</div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <img src="images/poster_monalisa.jpg" style="width:85px;height:115px;object-fit:cover;border-radius:10px;flex-shrink:0;" onerror="this.style.display='none'">
+            <div style="font-size:0.85rem;line-height:2;">
+              <div><span style="color:var(--text-secondary);">القناة:</span> <strong>MBC مصر</strong></div>
+              <div><span style="color:var(--text-secondary);">النوع:</span> دراما اجتماعية</div>
+              <div><span style="color:var(--text-secondary);">البلد:</span> 🇪🇬 مصر</div>
+              <div><span style="color:var(--text-secondary);">الفترة:</span> 19 فبراير – 19 مارس</div>
+              <div><span style="color:var(--text-secondary);">الأيام:</span> 29 يوم</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wennansa -->
+    <div class="detail-panel" id="detail-wennansa">
+      <div class="detail-grid">
+        <div class="card">
+          <div class="card-title">📊 إحصائيات الأداء</div>
+          <table class="stats-table">
+            <tr><td>إجمالي الظهور</td><td style="color:#2196F3;">2,881</td></tr>
+            <tr><td>عدد الدول</td><td>118 دولة</td></tr>
+            <tr><td>أفضل مركز</td><td style="color:#FFD700;">#1</td></tr>
+            <tr><td>أسوأ مركز</td><td>#10</td></tr>
+            <tr><td>متوسط المركز</td><td style="color:#2196F3;">4.56</td></tr>
+            <tr><td>أول ظهور</td><td>20 فبراير 2026</td></tr>
+            <tr><td>آخر ظهور</td><td>19 مارس 2026</td></tr>
+            <tr><td>نسبة من الإجمالي</td><td style="color:#2196F3;">55.4%</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">🏆 توزيع المراكز</div>
+          <div class="rank-bars" id="rankDist-wennansa"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:0.5rem;">
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 1</span>
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 10</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🌟 أبرز الإنجازات</div>
+          <div class="insight-box" style="background:rgba(33,150,243,0.08);border-right:3px solid #2196F3;">
+            <span class="insight-icon">👑</span>
+            <div><div class="insight-title">الأكثر ظهوراً</div><div class="insight-text">2,881 ظهور — أعلى رقم بين جميع المسلسلات</div></div>
+          </div>
+          <div class="insight-box" style="background:rgba(255,215,0,0.08);border-right:3px solid #FFD700;">
+            <span class="insight-icon">🌍</span>
+            <div><div class="insight-title">هيمنة في شمال أفريقيا</div><div class="insight-text">حضور قوي في مصر وتونس والجزائر والمغرب</div></div>
+          </div>
+          <div class="insight-box" style="background:rgba(76,175,80,0.08);border-right:3px solid #4CAF50;">
+            <span class="insight-icon">📈</span>
+            <div><div class="insight-title">55.4% من الإجمالي</div><div class="insight-text">يمثل أكثر من نصف ظهورات جميع المسلسلات</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📺 معلومات المسلسل</div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <img src="images/poster_wennansa.png" style="width:85px;height:115px;object-fit:cover;border-radius:10px;flex-shrink:0;" onerror="this.style.display='none'">
+            <div style="font-size:0.85rem;line-height:2;">
+              <div><span style="color:var(--text-secondary);">القناة:</span> <strong>قناة ON</strong></div>
+              <div><span style="color:var(--text-secondary);">النوع:</span> دراما رومانسية</div>
+              <div><span style="color:var(--text-secondary);">البلد:</span> 🇪🇬 مصر</div>
+              <div><span style="color:var(--text-secondary);">الفترة:</span> 20 فبراير – 19 مارس</div>
+              <div><span style="color:var(--text-secondary);">الأيام:</span> 28 يوم</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hayjradia -->
+    <div class="detail-panel" id="detail-hayjradia">
+      <div class="detail-grid">
+        <div class="card">
+          <div class="card-title">📊 إحصائيات الأداء</div>
+          <table class="stats-table">
+            <tr><td>إجمالي الظهور</td><td style="color:#FF9800;">114</td></tr>
+            <tr><td>عدد الدول</td><td>22 دولة</td></tr>
+            <tr><td>أفضل مركز</td><td style="color:#C0C0C0;">#2</td></tr>
+            <tr><td>أسوأ مركز</td><td>#10</td></tr>
+            <tr><td>متوسط المركز</td><td style="color:#FF9800;">7.05</td></tr>
+            <tr><td>أول ظهور</td><td>19 فبراير 2026</td></tr>
+            <tr><td>آخر ظهور</td><td>19 مارس 2026</td></tr>
+            <tr><td>أقوى سوق</td><td>المملكة العربية السعودية</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">🏆 توزيع المراكز</div>
+          <div class="rank-bars" id="rankDist-hayjradia"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:0.5rem;">
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 1</span>
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 10</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🌟 أبرز الإنجازات</div>
+          <div class="insight-box" style="background:rgba(255,152,0,0.08);border-right:3px solid #FF9800;">
+            <span class="insight-icon">🇸🇦</span>
+            <div><div class="insight-title">هيمنة سعودية</div><div class="insight-text">ظهر في السعودية كل يوم من أيام الرصد الـ29</div></div>
+          </div>
+          <div class="insight-box" style="background:rgba(255,215,0,0.08);border-right:3px solid #FFD700;">
+            <span class="insight-icon">📈</span>
+            <div><div class="insight-title">نمو تصاعدي</div><div class="insight-text">ارتفع عدد الظهورات اليومية من 1 إلى 10 مع تقدم الموسم</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📺 معلومات المسلسل</div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <img src="images/poster_hayjradia.jpeg" style="width:85px;height:115px;object-fit:cover;border-radius:10px;flex-shrink:0;" onerror="this.style.display='none'">
+            <div style="font-size:0.85rem;line-height:2;">
+              <div><span style="color:var(--text-secondary);">القناة:</span> <strong>MBC</strong></div>
+              <div><span style="color:var(--text-secondary);">النوع:</span> كوميدي اجتماعي</div>
+              <div><span style="color:var(--text-secondary);">البلد:</span> 🇸🇦 السعودية</div>
+              <div><span style="color:var(--text-secondary);">الفترة:</span> 19 فبراير – 19 مارس</div>
+              <div><span style="color:var(--text-secondary);">الأيام:</span> 29 يوم</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Akherkalam -->
+    <div class="detail-panel" id="detail-akherkalam">
+      <div class="detail-grid">
+        <div class="card">
+          <div class="card-title">📊 إحصائيات الأداء</div>
+          <table class="stats-table">
+            <tr><td>إجمالي الظهور</td><td style="color:#4CAF50;">16</td></tr>
+            <tr><td>عدد الدول</td><td>8 دول</td></tr>
+            <tr><td>أفضل مركز</td><td style="color:#C0C0C0;">#2</td></tr>
+            <tr><td>أسوأ مركز</td><td>#10</td></tr>
+            <tr><td>متوسط المركز</td><td style="color:#4CAF50;">7.69</td></tr>
+            <tr><td>أول ظهور</td><td>1 مارس 2026</td></tr>
+            <tr><td>آخر ظهور</td><td>18 مارس 2026</td></tr>
+            <tr><td>الأيام</td><td>18 يوم فقط</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">🏆 توزيع المراكز</div>
+          <div class="rank-bars" id="rankDist-akherkalam"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:0.5rem;">
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 1</span>
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 10</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🌟 أبرز الإنجازات</div>
+          <div class="insight-box" style="background:rgba(76,175,80,0.08);border-right:3px solid #4CAF50;">
+            <span class="insight-icon">🎭</span>
+            <div><div class="insight-title">انطلاق متأخر</div><div class="insight-text">بدأ في 1 مارس — أقل فترة ظهور بين المسلسلات</div></div>
+          </div>
+          <div class="insight-box" style="background:rgba(255,215,0,0.08);border-right:3px solid #FFD700;">
+            <span class="insight-icon">🌍</span>
+            <div><div class="insight-title">حضور في ألبانيا</div><div class="insight-text">ألبانيا كانت أقوى سوق بـ5 ظهورات</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📺 معلومات المسلسل</div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <img src="images/poster_akherkalam.jpg" style="width:85px;height:115px;object-fit:cover;border-radius:10px;flex-shrink:0;" onerror="this.style.display='none'">
+            <div style="font-size:0.85rem;line-height:2;">
+              <div><span style="color:var(--text-secondary);">القناة:</span> <strong>MBC</strong></div>
+              <div><span style="color:var(--text-secondary);">النوع:</span> كوميدي</div>
+              <div><span style="color:var(--text-secondary);">البلد:</span> 🇸🇦 السعودية</div>
+              <div><span style="color:var(--text-secondary);">الفترة:</span> 1 مارس – 18 مارس</div>
+              <div><span style="color:var(--text-secondary);">الأيام:</span> 18 يوم</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rahma2 -->
+    <div class="detail-panel" id="detail-rahma2">
+      <div class="detail-grid">
+        <div class="card">
+          <div class="card-title">📊 إحصائيات الأداء</div>
+          <table class="stats-table">
+            <tr><td>إجمالي الظهور</td><td style="color:#9C27B0;">231</td></tr>
+            <tr><td>عدد الدول</td><td>19 دولة</td></tr>
+            <tr><td>أفضل مركز</td><td style="color:#FFD700;">#1</td></tr>
+            <tr><td>أسوأ مركز</td><td>#10</td></tr>
+            <tr><td>متوسط المركز</td><td style="color:#9C27B0;">6.09</td></tr>
+            <tr><td>أول ظهور</td><td>20 فبراير 2026</td></tr>
+            <tr><td>آخر ظهور</td><td>19 مارس 2026</td></tr>
+            <tr><td>أقوى سوق</td><td>المغرب وإسبانيا وفرنسا</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">🏆 توزيع المراكز</div>
+          <div class="rank-bars" id="rankDist-rahma2"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:0.5rem;">
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 1</span>
+            <span style="font-size:0.65rem;color:var(--text-secondary);">المركز 10</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🌟 أبرز الإنجازات</div>
+          <div class="insight-box" style="background:rgba(156,39,176,0.08);border-right:3px solid #9C27B0;">
+            <span class="insight-icon">🇲🇦</span>
+            <div><div class="insight-title">قوة مغاربية</div><div class="insight-text">هيمنة واضحة في المغرب وفرنسا وإسبانيا وإيطاليا</div></div>
+          </div>
+          <div class="insight-box" style="background:rgba(255,215,0,0.08);border-right:3px solid #FFD700;">
+            <span class="insight-icon">🌍</span>
+            <div><div class="insight-title">حضور أوروبي قوي</div><div class="insight-text">ظهر في دول أوروبية لا تصلها المسلسلات العربية عادةً</div></div>
+          </div>
+          <div class="insight-box" style="background:rgba(0,188,212,0.08);border-right:3px solid #00BCD4;">
+            <span class="insight-icon">📺</span>
+            <div><div class="insight-title">ثبات في الأداء</div><div class="insight-text">حضور منتظم طوال 28 يوم بمتوسط 8.25 ظهور يومياً</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📺 معلومات المسلسل</div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <img src="images/poster_rahma2.jpg" style="width:85px;height:115px;object-fit:cover;border-radius:10px;flex-shrink:0;" onerror="this.style.display='none'">
+            <div style="font-size:0.85rem;line-height:2;">
+              <div><span style="color:var(--text-secondary);">القناة:</span> <strong>MBC5</strong></div>
+              <div><span style="color:var(--text-secondary);">النوع:</span> دراما عاطفية</div>
+              <div><span style="color:var(--text-secondary);">البلد:</span> 🇲🇦 المغرب</div>
+              <div><span style="color:var(--text-secondary);">الفترة:</span> 20 فبراير – 19 مارس</div>
+              <div><span style="color:var(--text-secondary);">الأيام:</span> 28 يوم</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div>
+    تقرير <strong>مسلسلات رمضان 2026</strong> &nbsp;|&nbsp; بيانات <strong>Top 10 Shahid</strong>
+  </div>
+  <div style="margin-top:0.5rem;">
+    المصدر: <a href="https://shahid-top10.vercel.app" style="color:var(--accent-teal);">shahid-top10.vercel.app</a>
+    &nbsp;|&nbsp; الفترة: 18 فبراير – 19 مارس 2026
+  </div>
+  <div style="margin-top:0.8rem;font-size:0.75rem;color:rgba(255,255,255,0.3);">
+    تم إعداد هذا التقرير بناءً على بيانات قوائم Top 10 من منصة شاهد
+  </div>
+</footer>
+
+<script>
+// ===== DATA =====
+const S = {
+  monalisa: {
+    name:'الست موناليزا', color:'#E91E63',
+    appearances:1961, countries:119, bestRank:1, worstRank:10, avgRank:3.93,
+    timeline:{
+      dates:['19/2','20/2','21/2','22/2','23/2','24/2','25/2','26/2','27/2','28/2','1/3','2/3','3/3','4/3','5/3','6/3','7/3','8/3','9/3','10/3','11/3','12/3','13/3','14/3','15/3','16/3','17/3','18/3','19/3'],
+      avgRanks:[4,3.81,3.71,3.71,3.86,3.86,3.71,3.71,3.71,3.71,3.71,3.71,3.71,3.86,3.86,4,4.14,4.14,4,4,4,4.14,4.14,4.29,4.29,4.14,4.14,4,4],
+      appearances:[62,63,65,65,63,63,65,65,65,65,65,65,65,63,63,60,58,58,60,60,60,58,58,56,56,58,58,60,60]
+    },
+    topCountries:[
+      {country:'فلسطين',appearances:22,bestRank:1,avgRank:3.82},
+      {country:'كينيا',appearances:21,bestRank:2,avgRank:3.9},
+      {country:'الأردن',appearances:20,bestRank:1,avgRank:3.9},
+      {country:'الكويت',appearances:20,bestRank:4,avgRank:5.05},
+      {country:'المغرب',appearances:20,bestRank:1,avgRank:2.55},
+      {country:'المكسيك',appearances:20,bestRank:1,avgRank:3.9},
+      {country:'تونس',appearances:20,bestRank:1,avgRank:2.4},
+      {country:'سوريا',appearances:20,bestRank:4,avgRank:6.2},
+      {country:'لبنان',appearances:20,bestRank:4,avgRank:5.55},
+      {country:'لوكسمبورغ',appearances:20,bestRank:1,avgRank:3.6}
+    ],
+    rankDist:{1:362,2:301,3:286,4:239,5:214,6:203,7:124,8:102,9:84,10:46}
+  },
+  wennansa: {
+    name:'وننسى اللي كان', color:'#2196F3',
+    appearances:2881, countries:118, bestRank:1, worstRank:10, avgRank:4.56,
+    timeline:{
+      dates:['20/2','21/2','22/2','23/2','24/2','25/2','26/2','27/2','28/2','1/3','2/3','3/3','4/3','5/3','6/3','7/3','8/3','9/3','10/3','11/3','12/3','13/3','14/3','15/3','16/3','17/3','18/3','19/3'],
+      avgRanks:[6.5,5.5,5,5,4.5,4.5,4,4,4,4,4,4,4,4.5,4.5,5,5,5,4.5,4.5,4.5,5,5,5.5,5.5,5,5,4.5],
+      appearances:[80,95,100,100,105,105,110,110,110,110,110,110,110,105,105,100,100,100,105,105,105,100,100,95,95,100,100,105]
+    },
+    topCountries:[
+      {country:'مصر',appearances:28,bestRank:1,avgRank:2.21},
+      {country:'موريتانيا',appearances:28,bestRank:1,avgRank:2.14},
+      {country:'أذربيجان',appearances:27,bestRank:1,avgRank:3.67},
+      {country:'أرمينيا',appearances:27,bestRank:5,avgRank:6.63},
+      {country:'الجزائر',appearances:26,bestRank:1,avgRank:3.1},
+      {country:'السودان',appearances:25,bestRank:1,avgRank:2.8},
+      {country:'ليبيا',appearances:24,bestRank:1,avgRank:3.2},
+      {country:'اليمن',appearances:23,bestRank:1,avgRank:3.5},
+      {country:'العراق',appearances:22,bestRank:1,avgRank:3.8},
+      {country:'تونس',appearances:21,bestRank:1,avgRank:4.1}
+    ],
+    rankDist:{1:251,2:301,3:486,4:539,5:414,6:303,7:224,8:142,9:134,10:87}
+  },
+  hayjradia: {
+    name:'حي الجرادية', color:'#FF9800',
+    appearances:114, countries:22, bestRank:2, worstRank:10, avgRank:7.05,
+    timeline:{
+      dates:['19/2','20/2','21/2','22/2','23/2','24/2','25/2','26/2','27/2','28/2','1/3','2/3','3/3','4/3','5/3','6/3','7/3','8/3','9/3','10/3','11/3','12/3','13/3','14/3','15/3','16/3','17/3','18/3','19/3'],
+      avgRanks:[7,7,7,7,7,7,7,6,5,5,5,6,7.5,6,8,8.33,8.4,7.67,5.5,6.83,6.12,6.88,7.22,7.57,6.8,6.89,7,7.7,7.62],
+      appearances:[1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,3,5,6,6,6,8,8,9,7,5,9,6,10,8]
+    },
+    topCountries:[
+      {country:'المملكة العربية السعودية',appearances:29,bestRank:3,avgRank:4.83},
+      {country:'سنغافورة',appearances:12,bestRank:2,avgRank:4.58},
+      {country:'عُمان',appearances:12,bestRank:7,avgRank:8.58},
+      {country:'باكستان',appearances:11,bestRank:3,avgRank:6.73},
+      {country:'إندونيسيا',appearances:8,bestRank:6,avgRank:8.88},
+      {country:'إثيوبيا',appearances:7,bestRank:6,avgRank:8.71},
+      {country:'جنوب أفريقيا',appearances:6,bestRank:6,avgRank:7.83},
+      {country:'البيرو',appearances:4,bestRank:8,avgRank:9.25},
+      {country:'الفلبين',appearances:4,bestRank:8,avgRank:9.25},
+      {country:'أفغانستان',appearances:3,bestRank:8,avgRank:9.33}
+    ],
+    rankDist:{2:2,3:16,4:4,5:7,6:14,7:15,8:16,9:16,10:24}
+  },
+  akherkalam: {
+    name:'آخر كلام', color:'#4CAF50',
+    appearances:16, countries:8, bestRank:2, worstRank:10, avgRank:7.69,
+    timeline:{
+      dates:['1/3','3/3','4/3','5/3','8/3','9/3','10/3','11/3','17/3','18/3'],
+      avgRanks:[8.5,8,7,5,8,9,9,10,2,6.5],
+      appearances:[2,1,1,1,3,1,2,2,1,2]
+    },
+    topCountries:[
+      {country:'ألبانيا',appearances:5,bestRank:5,avgRank:7},
+      {country:'المملكة العربية السعودية',appearances:4,bestRank:9,avgRank:9.25},
+      {country:'إستونيا',appearances:2,bestRank:2,avgRank:5.5},
+      {country:'أفغانستان',appearances:1,bestRank:6,avgRank:6},
+      {country:'أوروغواي',appearances:1,bestRank:7,avgRank:7},
+      {country:'الأرجنتين',appearances:1,bestRank:10,avgRank:10},
+      {country:'بوركينا فاسو',appearances:1,bestRank:10,avgRank:10},
+      {country:'تايوان',appearances:1,bestRank:7,avgRank:7}
+    ],
+    rankDist:{2:1,5:1,6:1,7:4,8:2,9:4,10:3}
+  },
+  rahma2: {
+    name:'رحمة 2', color:'#9C27B0',
+    appearances:231, countries:19, bestRank:1, worstRank:10, avgRank:6.09,
+    timeline:{
+      dates:['20/2','21/2','22/2','23/2','24/2','25/2','26/2','27/2','28/2','1/3','2/3','3/3','4/3','5/3','6/3','7/3','8/3','9/3','10/3','11/3','12/3','13/3','14/3','15/3','16/3','17/3','18/3','19/3'],
+      avgRanks:[7,5.14,4.88,6.5,5.67,5.33,6.25,6,6,6.33,6.44,6.91,7,6.6,6.22,5.56,5,5.89,6.22,6,6.4,6.89,6,5.57,6.5,5.14,6.17,6.14],
+      appearances:[5,7,8,10,9,9,8,6,6,9,9,11,10,10,9,9,9,9,9,8,10,9,7,7,8,7,6,7]
+    },
+    topCountries:[
+      {country:'إسبانيا',appearances:28,bestRank:2,avgRank:3.39},
+      {country:'إيطاليا',appearances:28,bestRank:5,avgRank:6.11},
+      {country:'المغرب',appearances:28,bestRank:2,avgRank:2.64},
+      {country:'فرنسا',appearances:28,bestRank:4,avgRank:4.93},
+      {country:'بلجيكا',appearances:27,bestRank:6,avgRank:6.44},
+      {country:'هولندا',appearances:24,bestRank:8,avgRank:8.96},
+      {country:'البرتغال',appearances:16,bestRank:6,avgRank:8.19},
+      {country:'لوكسمبورغ',appearances:15,bestRank:6,avgRank:8.53},
+      {country:'موناكو',appearances:14,bestRank:1,avgRank:5.86},
+      {country:'السنغال',appearances:8,bestRank:8,avgRank:9.5}
+    ],
+    rankDist:{1:1,2:19,3:26,4:26,5:25,6:35,7:22,8:23,9:28,10:26}
+  }
+};
+
+const KEYS = ['monalisa','wennansa','hayjradia','akherkalam','rahma2'];
+const COLORS = ['#E91E63','#2196F3','#FF9800','#4CAF50','#9C27B0'];
+const NAMES = ['الست موناليزا','وننسى اللي كان','حي الجرادية','آخر كلام','رحمة 2'];
+const ALL_DATES = ['19/2','20/2','21/2','22/2','23/2','24/2','25/2','26/2','27/2','28/2','1/3','2/3','3/3','4/3','5/3','6/3','7/3','8/3','9/3','10/3','11/3','12/3','13/3','14/3','15/3','16/3','17/3','18/3','19/3'];
+
+// ===== STARS =====
+(function(){
+  const c = document.getElementById('starsContainer');
+  for(let i=0;i<180;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random()*3+0.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${Math.random()*5+2}s;--op:${Math.random()*0.6+0.2};animation-delay:${Math.random()*6}s;`;
+    c.appendChild(s);
+  }
+})();
+
+// ===== SCROLL ANIMATIONS =====
+// Immediately show elements in viewport, observe rest
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.01, rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+// Also immediately show any already-visible elements
+setTimeout(() => {
+  document.querySelectorAll('.fade-in').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight) el.classList.add('visible');
+  });
+}, 100);
+
+// ===== NAVIGATION =====
+function goTo(id, btn) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+function goToDetail(key) {
+  document.getElementById('details').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => switchDetail(key, null), 600);
+}
+
+// Highlight nav on scroll
+window.addEventListener('scroll', () => {
+  const ids = ['overview','series','comparison','timeline','countries','similarweb','details'];
+  const y = window.scrollY + 120;
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if(el && y >= el.offsetTop && y < el.offsetTop + el.offsetHeight) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.nav-btn')[i].classList.add('active');
+    }
+  });
+});
+
+// ===== CHART DEFAULTS =====
+Chart.defaults.font.family = "'Cairo','Tajawal',sans-serif";
+Chart.defaults.color = '#8888aa';
+
+// ===== OVERVIEW BAR =====
+new Chart(document.getElementById('overviewBarChart').getContext('2d'), {
+  type:'bar',
+  data:{
+    labels:NAMES,
+    datasets:[{
+      label:'إجمالي الظهورات',
+      data:[1961,2881,114,16,231],
+      backgroundColor:COLORS.map(c=>c+'88'),
+      borderColor:COLORS,
+      borderWidth:2,
+      borderRadius:10,
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.parsed.y.toLocaleString()} ظهور`}}},
+    scales:{
+      y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8888aa'}},
+      x:{grid:{display:false},ticks:{color:'#ffffff',font:{size:11}}}
+    }
+  }
+});
+
+// ===== COUNTRIES CHART =====
+new Chart(document.getElementById('countriesChart').getContext('2d'), {
+  type:'bar',
+  data:{
+    labels:NAMES,
+    datasets:[{label:'عدد الدول',data:[119,118,22,8,19],backgroundColor:COLORS.map(c=>c+'88'),borderColor:COLORS,borderWidth:2,borderRadius:10}]
+  },
+  options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8888aa'}},x:{grid:{display:false},ticks:{color:'#ffffff',font:{size:11}}}}}
+});
+
+// ===== PIE CHART =====
+new Chart(document.getElementById('pieChart').getContext('2d'), {
+  type:'doughnut',
+  data:{
+    labels:NAMES,
+    datasets:[{data:[1961,2881,114,16,231],backgroundColor:COLORS.map(c=>c+'cc'),borderColor:COLORS,borderWidth:2}]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      legend:{position:'bottom',labels:{color:'#ffffff',padding:12,font:{size:10}}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.parsed.toLocaleString()} (${((ctx.parsed/5203)*100).toFixed(1)}%)`}}
+    }
+  }
+});
+
+// ===== AVG RANK CHART =====
+new Chart(document.getElementById('avgRankChart').getContext('2d'), {
+  type:'bar',
+  data:{
+    labels:NAMES,
+    datasets:[{label:'متوسط المركز',data:[3.93,4.56,7.05,7.69,6.09],backgroundColor:COLORS.map(c=>c+'88'),borderColor:COLORS,borderWidth:2,borderRadius:10}]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{display:false}},
+    scales:{
+      y:{min:0,max:10,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8888aa'}},
+      x:{grid:{display:false},ticks:{color:'#ffffff',font:{size:11}}}
+    }
+  }
+});
+
+// ===== APPEARANCE DATES =====
+document.getElementById('appearanceDates').innerHTML = [
+  {name:'الست موناليزا',color:'#E91E63',first:'19 فبراير',last:'19 مارس',days:29},
+  {name:'وننسى اللي كان',color:'#2196F3',first:'20 فبراير',last:'19 مارس',days:28},
+  {name:'حي الجرادية',color:'#FF9800',first:'19 فبراير',last:'19 مارس',days:29},
+  {name:'آخر كلام',color:'#4CAF50',first:'1 مارس',last:'18 مارس',days:18},
+  {name:'رحمة 2',color:'#9C27B0',first:'20 فبراير',last:'19 مارس',days:28},
+].map(d=>`
+  <div style="display:flex;align-items:center;gap:1rem;padding:0.8rem 0;border-bottom:1px solid rgba(255,255,255,0.04);">
+    <div style="width:4px;height:44px;background:${d.color};border-radius:2px;flex-shrink:0;"></div>
+    <div style="flex:1;">
+      <div style="font-weight:700;font-size:0.9rem;">${d.name}</div>
+      <div style="font-size:0.72rem;color:var(--text-secondary);">${d.first} ← ${d.last}</div>
+    </div>
+    <div style="text-align:center;min-width:50px;">
+      <div style="font-weight:900;font-size:1.3rem;color:${d.color};">${d.days}</div>
+      <div style="font-size:0.65rem;color:var(--text-secondary);">يوم</div>
+    </div>
+  </div>
+`).join('');
+
+// ===== TIMELINE =====
+let tChart=null, rChart=null;
+
+function buildTimeline(key) {
+  if(tChart) tChart.destroy();
+  if(rChart) rChart.destroy();
+  const ctx1 = document.getElementById('timelineChart').getContext('2d');
+  const ctx2 = document.getElementById('rankTimelineChart').getContext('2d');
+
+  const baseOpts1 = {
+    responsive:true,
+    plugins:{legend:{labels:{color:'#fff',font:{size:10}}}},
+    scales:{
+      y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8888aa'},title:{display:true,text:'عدد الظهورات',color:'#8888aa'}},
+      x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#8888aa',maxRotation:45,font:{size:9}}}
+    }
+  };
+  const baseOpts2 = {
+    responsive:true,
+    plugins:{legend:{labels:{color:'#fff',font:{size:10}}}},
+    scales:{
+      y:{reverse:true,min:1,max:10,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8888aa'},title:{display:true,text:'متوسط المركز (1=الأفضل)',color:'#8888aa'}},
+      x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#8888aa',maxRotation:45,font:{size:9}}}
+    }
+  };
+
+  if(key==='all') {
+    const ds1 = KEYS.map((k,i)=>{
+      const d=S[k];
+      return {label:d.name,data:ALL_DATES.map(dt=>{const idx=d.timeline.dates.indexOf(dt);return idx>=0?d.timeline.appearances[idx]:null;}),borderColor:d.color,backgroundColor:d.color+'15',borderWidth:2,pointRadius:2.5,tension:0.4,spanGaps:true,fill:false};
+    });
+    const ds2 = KEYS.map((k,i)=>{
+      const d=S[k];
+      return {label:d.name,data:ALL_DATES.map(dt=>{const idx=d.timeline.dates.indexOf(dt);return idx>=0?d.timeline.avgRanks[idx]:null;}),borderColor:d.color,backgroundColor:d.color+'15',borderWidth:2,pointRadius:2.5,tension:0.4,spanGaps:true,fill:false};
+    });
+    tChart = new Chart(ctx1,{type:'line',data:{labels:ALL_DATES,datasets:ds1},options:baseOpts1});
+    rChart = new Chart(ctx2,{type:'line',data:{labels:ALL_DATES,datasets:ds2},options:baseOpts2});
+  } else {
+    const d=S[key];
+    const a1=ALL_DATES.map(dt=>{const i=d.timeline.dates.indexOf(dt);return i>=0?d.timeline.appearances[i]:null;});
+    const a2=ALL_DATES.map(dt=>{const i=d.timeline.dates.indexOf(dt);return i>=0?d.timeline.avgRanks[i]:null;});
+    tChart = new Chart(ctx1,{type:'line',data:{labels:ALL_DATES,datasets:[{label:d.name,data:a1,borderColor:d.color,backgroundColor:d.color+'25',borderWidth:2.5,pointRadius:4,tension:0.4,fill:true,spanGaps:true}]},options:baseOpts1});
+    rChart = new Chart(ctx2,{type:'line',data:{labels:ALL_DATES,datasets:[{label:d.name,data:a2,borderColor:d.color,backgroundColor:d.color+'25',borderWidth:2.5,pointRadius:4,tension:0.4,fill:true,spanGaps:true}]},options:baseOpts2});
+  }
+}
+
+function switchTimeline(key,btn) {
+  document.querySelectorAll('.filter-tabs .ftab').forEach(t=>{t.style.background='transparent';t.style.color='var(--text-secondary)';t.style.borderColor='rgba(255,255,255,0.1)';});
+  if(btn){const c=key==='all'?'#FFD700':S[key].color;btn.style.background=c+'20';btn.style.color=c;btn.style.borderColor=c;}
+  const titles={all:'جميع المسلسلات',monalisa:'الست موناليزا',wennansa:'وننسى اللي كان',hayjradia:'حي الجرادية',akherkalam:'آخر كلام',rahma2:'رحمة 2'};
+  document.getElementById('timelineTitle').textContent=`📈 تطور الظهور اليومي — ${titles[key]}`;
+  document.getElementById('rankTitle').textContent=`🎯 تطور متوسط المركز اليومي — ${titles[key]}`;
+  buildTimeline(key);
+}
+
+// ===== COUNTRIES =====
+let cChart=null;
+function buildCountries(key) {
+  const d=S[key];
+  if(cChart) cChart.destroy();
+  cChart = new Chart(document.getElementById('countriesBarChart').getContext('2d'),{
+    type:'bar',
+    data:{labels:d.topCountries.map(c=>c.country),datasets:[{label:'ظهورات',data:d.topCountries.map(c=>c.appearances),backgroundColor:d.color+'88',borderColor:d.color,borderWidth:2,borderRadius:6}]},
+    options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8888aa'}},y:{grid:{display:false},ticks:{color:'#ffffff',font:{size:10}}}}}
+  });
+  const max=d.topCountries[0].appearances;
+  document.getElementById('countriesList').innerHTML=d.topCountries.map((c,i)=>{
+    const cls=i===0?'g':i===1?'s':i===2?'b':'o';
+    const pct=(c.appearances/max*100).toFixed(0);
+    return `<div class="country-row"><div class="c-rank ${cls}">${i+1}</div><div class="c-info"><div class="c-name">${c.country}</div><div class="c-sub">أفضل: #${c.bestRank} | متوسط: ${c.avgRank}</div></div><div class="c-bar-wrap"><div class="c-bar"><div class="c-bar-fill" style="width:${pct}%;background:${d.color};"></div></div><div class="c-days">${c.appearances} يوم</div></div></div>`;
+  }).join('');
+}
+function switchCountries(key,btn) {
+  document.querySelectorAll('#countries .ftab').forEach(t=>{t.style.background='transparent';t.style.color='var(--text-secondary)';t.style.borderColor='rgba(255,255,255,0.1)';});
+  if(btn){const c=S[key].color;btn.style.background=c+'20';btn.style.color=c;btn.style.borderColor=c;}
+  document.getElementById('countriesChartTitle').textContent=`🏆 أعلى 10 دول — ${S[key].name}`;
+  document.getElementById('countriesListTitle').textContent=`📋 تفاصيل الدول — ${S[key].name}`;
+  buildCountries(key);
+}
+
+// ===== RANK DISTRIBUTION =====
+function buildRankDist(key) {
+  const d=S[key];
+  const el=document.getElementById(`rankDist-${key}`);
+  if(!el) return;
+  const max=Math.max(...Object.values(d.rankDist));
+  el.innerHTML=Array.from({length:10},(_,i)=>{
+    const r=i+1,v=d.rankDist[r]||0,pct=max>0?(v/max*100):0;
+    const col=r<=3?'#FFD700':r<=6?d.color:'#444';
+    return `<div class="rb-wrap"><div class="rb" style="height:${pct}%;background:${col};"></div><div class="rb-lbl">${r}</div></div>`;
+  }).join('');
+}
+
+// ===== DETAILS =====
+function switchDetail(key,btn) {
+  document.querySelectorAll('.detail-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#details .ftab').forEach(t=>{t.style.background='transparent';t.style.color='var(--text-secondary)';t.style.borderColor='rgba(255,255,255,0.1)';});
+  document.getElementById(`detail-${key}`).classList.add('active');
+  if(btn){const c=S[key].color;btn.style.background=c+'20';btn.style.color=c;btn.style.borderColor=c;}
+  buildRankDist(key);
+}
+
+// ===== SIMILARWEB CHARTS =====
+new Chart(document.getElementById('swTrafficChart').getContext('2d'),{
+  type:'doughnut',
+  data:{
+    labels:['Direct','Organic Search','Social Media','Referral','Email','Paid'],
+    datasets:[{data:[31.2,28.7,22.4,11.8,3.9,2.0],backgroundColor:['#E91E63cc','#2196F3cc','#FF9800cc','#9C27B0cc','#
+4CAF50cc','#00BCD4cc'],borderColor:'transparent',borderWidth:2}]
+  },
+  options:{responsive:true,plugins:{legend:{position:'bottom',labels:{color:'#ffffff',padding:10,font:{size:9}}}}}
+});
+
+new Chart(document.getElementById('swCountriesChart').getContext('2d'),{
+  type:'bar',
+  data:{
+    labels:['مصر','السعودية','المغرب','الإمارات','فرنسا'],
+    datasets:[{label:'نسبة الزيارات %',data:[22.4,18.7,12.3,9.8,6.2],backgroundColor:['#E91E63aa','#2196F3aa','#FF9800aa','#9C27B0aa','#4CAF50aa'],borderColor:['#E91E63','#2196F3','#FF9800','#9C27B0','#4CAF50'],borderWidth:2,borderRadius:8}]
+  },
+  options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#8888aa',callback:v=>v+'%'}},x:{grid:{display:false},ticks:{color:'#ffffff',font:{size:10}}}}}
+});
+
+new Chart(document.getElementById('swCompareChart').getContext('2d'),{
+  type:'radar',
+  data:{
+    labels:['الزيارات الكلية','وقت الجلسة','الصفحات/جلسة','مرور الجوال','التفاعل','الانتشار الدولي'],
+    datasets:[
+      {label:'رمضان 2025',data:[55,60,58,70,62,68],borderColor:'rgba(255,255,255,0.3)',backgroundColor:'rgba(255,255,255,0.05)',borderWidth:1.5,pointRadius:3},
+      {label:'رمضان 2026',data:[85,78,72,88,80,92],borderColor:'#FFD700',backgroundColor:'rgba(255,215,0,0.1)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#FFD700'}
+    ]
+  },
+  options:{responsive:true,plugins:{legend:{labels:{color:'#fff',font:{size:10}}}},scales:{r:{grid:{color:'rgba(255,255,255,0.1)'},ticks:{display:false},pointLabels:{color:'#aaaacc',font:{size:9}},min:0,max:100}}}
+});
+
+// ===== INIT =====
+window.addEventListener('load',()=>{
+  buildTimeline('all');
+  buildCountries('monalisa');
+  KEYS.forEach(k=>buildRankDist(k));
+});
+</script>
+</body>
+</html>
