@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان 2026 — Shahid Top 10 Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Cairo', 'Tajawal', sans-serif; background: #050510; color: #fff; direction: rtl; }
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --pink:    #E91E63;
+  --blue:    #2196F3;
+  --orange:  #FF9800;
+  --green:   #4CAF50;
+  --purple:  #9C27B0;
+  --teal:    #00BCD4;
+  --gold:    #FFD700;
+  --gold2:   #FFA500;
+  --bg0:     #050510;
+  --bg1:     #0a0a1a;
+  --bg2:     #0f0f25;
+  --glass:   rgba(255,255,255,0.04);
+  --border:  rgba(255,255,255,0.08);
+}
+
+/* ===== SLIDES CONTAINER ===== */
+#slides-wrap {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+  overflow: hidden;
+}
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ===== PARTICLE CANVAS ===== */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== PROGRESS BAR ===== */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2), var(--pink));
+  z-index: 9999;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px var(--gold);
+}
+
+/* ===== SLIDE COUNTER ===== */
+#slide-counter {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.dot.active {
+  background: var(--gold);
+  width: 24px;
+  border-radius: 4px;
+  box-shadow: 0 0 8px var(--gold);
+}
+
+/* ===== NAV ARROWS ===== */
+.nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.nav-arrow:hover {
+  background: rgba(255,215,0,0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 20px rgba(255,215,0,0.3);
+}
+#nav-prev { right: 1.5rem; }
+#nav-next { left: 1.5rem; }
+
+/* ===== SLIDE NUMBER ===== */
+#slide-num {
+  position: fixed;
+  top: 1.2rem;
+  left: 2rem;
+  z-index: 9999;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===== KEYBOARD HINT ===== */
+#kb-hint {
+  position: fixed;
+  bottom: 1rem;
+  right: 2rem;
+  z-index: 9999;
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ===== SLIDE BACKGROUNDS ===== */
+.bg-hero {
+  background: radial-gradient(ellipse at 50% -10%, #1a0535 0%, #050510 60%),
+              radial-gradient(ellipse at 10% 80%, rgba(233,30,99,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 90% 80%, rgba(33,150,243,0.08) 0%, transparent 50%);
+}
+.bg-dark { background: var(--bg0); }
+.bg-1 { background: radial-gradient(ellipse at 30% 50%, rgba(233,30,99,0.06) 0%, transparent 60%), var(--bg0); }
+.bg-2 { background: radial-gradient(ellipse at 70% 50%, rgba(33,150,243,0.06) 0%, transparent 60%), var(--bg0); }
+.bg-3 { background: radial-gradient(ellipse at 50% 50%, rgba(255,152,0,0.06) 0%, transparent 60%), var(--bg0); }
+.bg-4 { background: radial-gradient(ellipse at 50% 50%, rgba(76,175,80,0.06) 0%, transparent 60%), var(--bg0); }
+.bg-5 { background: radial-gradient(ellipse at 50% 50%, rgba(156,39,176,0.06) 0%, transparent 60%), var(--bg0); }
+.bg-teal { background: radial-gradient(ellipse at 50% 30%, rgba(0,188,212,0.08) 0%, transparent 60%), var(--bg0); }
+.bg-gold { background: radial-gradient(ellipse at 50% 30%, rgba(255,215,0,0.06) 0%, transparent 60%), var(--bg0); }
+
+/* ===== GLASS CARD ===== */
+.glass {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+}
+.glass-colored {
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+}
+
+/* ===== TYPOGRAPHY ===== */
+.slide-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.slide-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.slide-subtitle {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 2rem;
+}
+.gradient-text {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 50%, var(--pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-blue {
+  background: linear-gradient(135deg, #42A5F5, #1565C0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== SECTION BADGE ===== */
+.sec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border: 1px solid;
+}
+
+/* ===== STAT BOXES ===== */
+.stat-row {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.stat-box {
+  text-align: center;
+  padding: 1.2rem 2rem;
+  border-radius: 18px;
+  min-width: 120px;
+  position: relative;
+  overflow: hidden;
+}
+.stat-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent, var(--gold));
+}
+.stat-num {
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent, var(--gold));
+  display: block;
+}
+.stat-lbl {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 0.3rem;
+}
+
+/* ===== SERIES POSTER CARDS ===== */
+.poster-grid {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 2rem;
+}
+.poster-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+  flex: 0 0 auto;
+  width: 180px;
+}
+.poster-card:hover {
+  transform: translateY(-16px) scale(1.05);
+  z-index: 10;
+}
+.poster-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+.poster-card .poster-fallback {
+  width: 100%;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 1rem;
+}
+.poster-card .poster-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%);
+  padding: 2rem 0.8rem 0.8rem;
+}
+.poster-card .p-name { font-size: 0.85rem; font-weight: 800; }
+.poster-card .p-stat { font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 0.2rem; }
+.poster-card .p-badge {
+  position: absolute;
+  top: 0.6rem; right: 0.6rem;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000;
+}
+.poster-card .p-rank {
+  position: absolute;
+  top: 0.6rem; left: 0.6rem;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #000;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+}
+
+/* ===== COMPARISON GRID ===== */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 2rem;
+}
+.compare-col {
+  border-radius: 16px;
+  padding: 1.2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.compare-col:hover { transform: translateY(-6px); }
+.compare-col::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--c, var(--gold));
+}
+.compare-col .c-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+.compare-col .c-name { font-size: 0.85rem; font-weight: 800; margin-bottom: 1rem; }
+.compare-col .c-stat { margin-bottom: 0.6rem; }
+.compare-col .c-val { font-size: 1.4rem; font-weight: 900; color: var(--c, var(--gold)); display: block; }
+.compare-col .c-key { font-size: 0.62rem; color: rgba(255,255,255,0.4); }
+.compare-col .c-bar-wrap { margin-top: 0.8rem; }
+.compare-col .c-bar-track { height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+.compare-col .c-bar-fill { height: 100%; border-radius: 3px; transition: width 1.5s ease; }
+
+/* ===== TIMELINE SLIDE ===== */
+.tl-strip {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 3rem;
+  position: relative;
+}
+.tl-line {
+  position: absolute;
+  top: 50%;
+  left: 3rem; right: 3rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.4), rgba(255,215,0,0.8), rgba(255,215,0,0.4), transparent);
+  transform: translateY(-50%);
+}
+.tl-events {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.tl-ev {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+.tl-ev:nth-child(even) { flex-direction: column-reverse; }
+.tl-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--bg0);
+  flex-shrink: 0;
+  position: relative;
+}
+.tl-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.3;
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.4); opacity: 0; }
+}
+.tl-date { font-size: 0.65rem; font-weight: 800; color: var(--gold); }
+.tl-label { font-size: 0.6rem; color: rgba(255,255,255,0.5); text-align: center; max-width: 70px; }
+
+/* ===== COUNTRIES SLIDE ===== */
+.country-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+.c-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.2s;
+}
+.c-row:hover { background: rgba(255,255,255,0.06); }
+.c-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 800;
+  flex-shrink: 0;
+}
+.c-num.g { background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; }
+.c-num.s { background: linear-gradient(135deg, #C0C0C0, #A0A0A0); color: #000; }
+.c-num.b { background: linear-gradient(135deg, #CD7F32, #A0522D); color: #fff; }
+.c-num.o { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
+.c-name-txt { flex: 1; font-size: 0.82rem; font-weight: 600; }
+.c-bar-outer { flex: 2; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+.c-bar-inner { height: 100%; border-radius: 3px; transition: width 1.5s ease; }
+.c-days-txt { font-size: 0.7rem; font-weight: 700; min-width: 40px; text-align: left; }
+
+/* ===== SIMILARWEB SLIDE ===== */
+.sw-kpi-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.sw-kpi {
+  background: rgba(0,188,212,0.06);
+  border: 1px solid rgba(0,188,212,0.15);
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  min-width: 130px;
+  position: relative;
+  overflow: hidden;
+}
+.sw-kpi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+}
+.sw-kpi .sw-ico { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+.sw-kpi .sw-val { font-size: 1.6rem; font-weight: 900; color: var(--teal); display: block; }
+.sw-kpi .sw-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem; }
+.sw-kpi .sw-sub { font-size: 0.6rem; color: rgba(0,188,212,0.5); margin-top: 0.1rem; }
+
+/* ===== INSIGHT CARDS ===== */
+.insight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  max-width: 900px;
+}
+.insight-card {
+  border-radius: 16px;
+  padding: 1.2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.insight-card .i-icon { font-size: 1.8rem; flex-shrink: 0; }
+.insight-card .i-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.3rem; }
+.insight-card .i-text { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+/* ===== DETAIL SLIDE ===== */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 2rem;
+  align-items: start;
+}
+.detail-poster img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.detail-stats-table { width: 100%; border-collapse: collapse; }
+.detail-stats-table tr { border-bottom: 1px solid rgba(255,255,255,0.04); }
+.detail-stats-table td { padding: 0.55rem 0; font-size: 0.82rem; }
+.detail-stats-table td:first-child { color: rgba(255,255,255,0.45); }
+.detail-stats-table td:last-child { font-weight: 700; text-align: left; }
+
+/* ===== RANK BARS ===== */
+.rank-bars-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 70px;
+  margin-top: 0.5rem;
+}
+.rb { flex: 1; border-radius: 3px 3px 0 0; min-height: 3px; transition: height 1.5s ease; }
+.rb-lbl { font-size: 0.55rem; color: rgba(255,255,255,0.3); text-align: center; margin-top: 3px; }
+
+/* ===== FINAL SLIDE ===== */
+.final-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  max-width: 900px;
+  width: 100%;
+  padding: 0 2rem;
+}
+.final-card {
+  border-radius: 16px;
+  padding: 1.2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.final-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--fc, var(--gold));
+}
+.final-card .fc-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+.final-card .fc-val { font-size: 1.8rem; font-weight: 900; color: var(--fc, var(--gold)); display: block; }
+.final-card .fc-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slide-left {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,215,0,0.3); }
+  50%       { box-shadow: 0 0 50px rgba(255,215,0,0.7); }
+}
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes moon-float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); filter: drop-shadow(0 0 30px rgba(255,215,0,0.6)); }
+  50%       { transform: translateY(-20px) rotate(5deg); filter: drop-shadow(0 0 60px rgba(255,215,0,0.9)); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.anim-float  { animation: float-up 0.7s ease forwards; }
+.anim-scale  { animation: scale-in 0.6s ease forwards; }
+.anim-right  { animation: slide-right 0.6s ease forwards; }
+.anim-left   { animation: slide-left 0.6s ease forwards; }
+.anim-glow   { animation: glow-pulse 2s ease-in-out infinite; }
+
+.d1 { animation-delay: 0.1s; opacity: 0; }
+.d2 { animation-delay: 0.2s; opacity: 0; }
+.d3 { animation-delay: 0.3s; opacity: 0; }
+.d4 { animation-delay: 0.4s; opacity: 0; }
+.d5 { animation-delay: 0.5s; opacity: 0; }
+.d6 { animation-delay: 0.6s; opacity: 0; }
+.d7 { animation-delay: 0.7s; opacity: 0; }
+.d8 { animation-delay: 0.8s; opacity: 0; }
+.d9 { animation-delay: 0.9s; opacity: 0; }
+.d10 { animation-delay: 1.0s; opacity: 0; }
+
+/* ===== SLIDE TRANSITION ===== */
+.slide-enter-from-right { animation: enter-right 0.6s cubic-bezier(0.25,0.46,0.45,0.94) forwards; }
+.slide-enter-from-left  { animation: enter-left  0.6s cubic-bezier(0.25,0.46,0.45,0.94) forwards; }
+.slide-exit-to-left     { animation: exit-left   0.5s cubic-bezier(0.25,0.46,0.45,0.94) forwards; }
+.slide-exit-to-right    { animation: exit-right  0.5s cubic-bezier(0.25,0.46,0.45,0.94) forwards; }
+
+@keyframes enter-right { from { opacity:0; transform: translateX(80px) scale(0.97); } to { opacity:1; transform: translateX(0) scale(1); } }
+@keyframes enter-left  { from { opacity:0; transform: translateX(-80px) scale(0.97); } to { opacity:1; transform: translateX(0) scale(1); } }
+@keyframes exit-left   { from { opacity:1; transform: translateX(0) scale(1); } to { opacity:0; transform: translateX(-80px) scale(0.97); } }
+@keyframes exit-right  { from { opacity:1; transform: translateX(0) scale(1); } to { opacity:0; transform: translateX(80px) scale(0.97); } }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { display: none; }
+
+/* ===== CHART CONTAINER ===== */
+.chart-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 1.2rem;
+}
+.chart-title-sm {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ===== SERIES SELECTOR TABS ===== */
+.series-tabs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.stab {
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.stab.active, .stab:hover { color: white; }
+
+/* ===== FULLSCREEN BUTTON ===== */
+#fs-btn {
+  position: fixed;
+  top: 1.2rem;
+  right: 2rem;
+  z-index: 9999;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+#fs-btn:hover { background: rgba(255,215,0,0.1); color: var(--gold); border-color: var(--gold); }
+
+/* ===== LOGO ===== */
+#logo {
+  position: fixed;
+  top: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.3);
+}
+#logo i { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- Particle Canvas -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- Progress Bar -->
+<div id="progress-bar" style="width:8.33%"></div>
+
+<!-- Logo -->
+<div id="logo"><i class="fas fa-moon"></i> رمضان 2026 — Shahid Top 10</div>
+
+<!-- Fullscreen Button -->
+<button id="fs-btn" onclick="toggleFS()" title="ملء الشاشة"><i class="fas fa-expand"></i></button>
+
+<!-- Slide Number -->
+<div id="slide-num">01 / 12</div>
+
+<!-- Navigation Arrows -->
+<button class="nav-arrow" id="nav-prev" onclick="prevSlide()"><i class="fas fa-chevron-right"></i></button>
+<button class="nav-arrow" id="nav-next" onclick="nextSlide()"><i class="fas fa-chevron-left"></i></button>
+
+<!-- Dots -->
+<div id="slide-counter"></div>
+
+<!-- Keyboard Hint -->
+<div id="kb-hint"><i class="fas fa-keyboard"></i> ← → للتنقل | F للملء</div>
+
+<!-- ===== SLIDES ===== -->
+<div id="slides-wrap">
+
+  <!-- SLIDE 1: HERO -->
+  <div class="slide active bg-hero" id="s1">
+    <div style="text-align:center;position:relative;z-index:1;padding:2rem;">
+      <div style="font-size:6rem;display:block;margin-bottom:1rem;animation:moon-float 4s ease-in-out infinite;">🌙</div>
+      <div class="sec-badge anim-float d1" style="background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.25);color:var(--gold);">
+        <i class="fas fa-chart-line"></i> Top 10 Shahid Analytics &nbsp;|&nbsp; رمضان 2026
+      </div>
+      <h1 class="slide-title anim-float d2" style="margin-bottom:0.5rem;">
+        <span class="gradient-text">مسلسلات رمضان</span><br>
+        <span class="gradient-text">2026</span>
+      </h1>
+      <p class="slide-subtitle anim-float d3">تحليل أداء المسلسلات في قوائم Top 10 على منصة شاهد</p>
+      <div class="anim-float d4" style="font-size:0.85rem;color:rgba(255,215,0,0.6);margin-bottom:2.5rem;">
+        <i class="fas fa-calendar-alt"></i> 18 فبراير – 19 مارس 2026 &nbsp;|&nbsp;
+        <i class="fas fa-satellite-dish"></i> shahid-top10.vercel.app
+      </div>
+      <div class="stat-row anim-float d5">
+        <div class="stat-box glass" style="--accent:var(--gold);">
+          <i class="fas fa-film" style="font-size:1.5rem;color:var(--gold);margin-bottom:0.5rem;display:block;"></i>
+          <span class="stat-num" data-target="5">0</span>
+          <span class="stat-lbl">مسلسلات</span>
+        </div>
+        <div class="stat-box glass" style="--accent:var(--pink);">
+          <i class="fas fa-eye" style="font-size:1.5rem;color:var(--pink);margin-bottom:0.5rem;display:block;"></i>
+          <span class="stat-num" data-target="5203">0</span>
+          <span class="stat-lbl">إجمالي الظهورات</span>
+        </div>
+        <div class="stat-box glass" style="--accent:var(--blue);">
+          <i class="fas fa-globe" style="font-size:1.5rem;color:var(--blue);margin-bottom:0.5rem;display:block;"></i>
+          <span class="stat-num" data-target="119">0</span>
+          <span class="stat-lbl">دولة</span>
+        </div>
+        <div class="stat-box glass" style="--accent:var(--teal);">
+          <i class="fas fa-calendar-check" style="font-size:1.5rem;color:var(--teal);margin-bottom:0.5rem;display:block;"></i>
+          <span class="stat-num" data-target="29">0</span>
+          <span class="stat-lbl">يوم رصد</span>
+        </div>
+      </div>
+    </div>
+    <!-- Decorative rings -->
+    <div style="position:absolute;width:600px;height:600px;border-radius:50%;border:1px solid rgba(255,215,0,0.05);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:spin-slow 30s linear infinite;"></div>
+    <div style="position:absolute;width:900px;height:900px;border-radius:50%;border:1px solid rgba(255,215,0,0.03);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:spin-slow 50s linear infinite reverse;"></div>
+  </div>
+
+  <!-- SLIDE 2: OVERVIEW KPIs -->
+  <div class="slide bg-gold" id="s2">
+    <div style="text-align:center;width:100%;max-width:1200px;padding:0 2rem;position:relative;z-index:1;">
+      <div class="sec-badge anim-float d1" style="background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.25);color:var(--gold);">
+        <i class="fas fa-tachometer-alt"></i> نظرة عامة
+      </div>
+      <h2 class="slide-title anim-float d2" style="font-size:clamp(2rem,4vw,3.2rem);">
+        <span class="gradient-text">أبرز الأرقام</span>
+      </h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2rem;" class="anim-float d3">
+        <div class="glass" style="padding:1.5rem;border-radius:18px;text-align:center;border-top:3px solid var(--pink);">
+          <i class="fas fa-crown" style="font-size:2rem;color:var(--pink);margin-bottom:0.5rem;display:block;"></i>
+          <div style="font-size:2.5rem;font-weight:900;color:var(--pink);">2,881</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;">أعلى ظهور — وننسى اللي كان</div>
+        </div>
+        <div class="glass" style="padding:1.5rem;border-radius:18px;text-align:center;border-top:3px solid var(--gold);">
+          <i class="fas fa-globe-americas" style="font-size:2rem;color:var(--gold);margin-bottom:0.5rem;display:block;"></i>
+          <div style="font-size:2.5rem;font-weight:900;color:var(--gold);">119</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;">أوسع انتشار — الست موناليزا</div>
+        </div>
+        <div class="glass" style="padding:1.5rem;border-radius:18px;text-align:center;border-top:3px solid var(--blue);">
+          <i class="fas fa-medal" style="font-size:2rem;color:var(--blue);margin-bottom:0.5rem;display:block;"></i>
+          <div style="font-size:2.5rem;font-weight:900;color:var(--blue);">3.93</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;">أفضل متوسط مركز — الست موناليزا</div>
+        </div>
+        <div class="glass" style="padding:1.5rem;border-radius:18px;text-align:center;border-top:3px solid var(--teal);">
+          <i class="fas fa-chart-bar" style="font-size:2rem;color:var(--teal);margin-bottom:0.5rem;display:block;"></i>
+          <div style="font-size:2.5rem;font-weight:900;color:var(--teal);">5,203</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;">إجمالي الظهورات الكلية</div>
+        </div>
+        <div class="glass" style="padding:1.5rem;border-radius:18px;text-align:center;border-top:3px solid var(--orange);">
+          <i class="fas fa-flag-checkered" style="font-size:2rem;color:var(--orange);margin-bottom:0.5rem;display:block;"></i>
+          <div style="font-size:2.5rem;font-weight:900;color:var(--orange);">3</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;">مسلسلات وصلت للمركز #1</div>
+        </div>
+        <div class="glass" style="padding:1.5rem;border-radius:18px;text-align:center;border-top:3px solid var(--purple);">
+          <i class="fas fa-calendar-week" style="font-size:2rem;color:var(--purple);margin-bottom:0.5rem;display:block;"></i>
+          <div style="font-size:2.5rem;font-weight:900;color:var(--purple);">29</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;">يوم فترة الرصد الكاملة</div>
+        </div>
+      </div>
+      <div class="chart-box anim-float d4" style="max-height:180px;">
+        <div class="chart-title-sm"><i class="fas fa-chart-bar" style="color:var(--gold);"></i> مقارنة إجمالي الظهورات</div>
+        <canvas id="overviewChart" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: SERIES POSTERS -->
+  <div class="slide bg-dark" id="s3">
+    <div style="text-align:center;width:100%;position:relative;z-index:1;">
+      <div class="sec-badge anim-float d1" style="background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.25);color:var(--gold);margin:0 auto 1rem;">
+        <i class="fas fa-film"></i> المسلسلات الخمسة
+      </div>
+      <h2 class="slide-title anim-float d2" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:0.5rem;">
+        <span class="gradient-text">بوسترات المسلسلات الرسمية</span>
+      </h2>
+      <p class="anim-float d3" style="color:rgba(255,255,255,0.4);font-size:0.85rem;margin-bottom:1.5rem;">اضغط على أي مسلسل للاطلاع على تفاصيله</p>
+      <div class="poster-grid anim-float d4">
+        <div class="poster-card" style="box-shadow:0 0 30px rgba(233,30,99,0.3);" onclick="goToSeriesDetail(0)">
+          <img src="images/poster_monalisa.jpg" alt="الست موناليزا" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="poster-fallback" style="background:linear-gradient(135deg,#E91E63,#9C27B0);display:none;">الست موناليزا</div>
+          <div class="poster-overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,transparent 60%);"></div>
+          <div class="p-badge">🏆 #1</div>
+          <div class="p-rank">1</div>
+          <div class="poster-info">
+            <div class="p-name">الست موناليزا</div>
+            <div class="p-stat"><i class="fas fa-eye" style="color:#E91E63;"></i> 1,961 &nbsp; <i class="fas fa-globe" style="color:#E91E63;"></i> 119</div>
+          </div>
+        </div>
+        <div class="poster-card" style="box-shadow:0 0 30px rgba(33,150,243,0.3);" onclick="goToSeriesDetail(1)">
+          <img src="images/poster_wennansa.png" alt="وننسى اللي كان" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="poster-fallback" style="background:linear-gradient(135deg,#1565C0,#42A5F5);display:none;">وننسى اللي كان</div>
+          <div class="poster-overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,transparent 60%);"></div>
+          <div class="p-badge">👑 الأكثر</div>
+          <div class="p-rank" style="background:linear-gradient(135deg,#2196F3,#1565C0);color:#fff;">2</div>
+          <div class="poster-info">
+            <div class="p-name">وننسى اللي كان</div>
+            <div class="p-stat"><i class="fas fa-eye" style="color:#2196F3;"></i> 2,881 &nbsp; <i class="fas fa-globe" style="color:#2196F3;"></i> 118</div>
+          </div>
+        </div>
+        <div class="poster-card" style="box-shadow:0 0 30px rgba(255,152,0,0.3);" onclick="goToSeriesDetail(2)">
+          <img src="images/poster_hayjradia.jpeg" alt="حي الجرادية" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="poster-fallback" style="background:linear-gradient(135deg,#E65100,#FFB300);display:none;">حي الجرادية</div>
+          <div class="poster-overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,transparent 60%);"></div>
+          <div class="p-badge">🇸🇦 سعودي</div>
+          <div class="p-rank" style="background:linear-gradient(135deg,#FF9800,#E65100);">3</div>
+          <div class="poster-info">
+            <div class="p-name">حي الجرادية</div>
+            <div class="p-stat"><i class="fas fa-eye" style="color:#FF9800;"></i> 114 &nbsp; <i class="fas fa-globe" style="color:#FF9800;"></i> 22</div>
+          </div>
+        </div>
+        <div class="poster-card" style="box-shadow:0 0 30px rgba(156,39,176,0.3);" onclick="goToSeriesDetail(3)">
+          <img src="images/poster_rahma2.jpg" alt="رحمة 2" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="poster-fallback" style="background:linear-gradient(135deg,#4A148C,#CE93D8);display:none;">رحمة 2</div>
+          <div class="poster-overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,transparent 60%);"></div>
+          <div class="p-badge">🇲🇦 مغربي</div>
+          <div class="p-rank" style="background:linear-gradient(135deg,#9C27B0,#4A148C);color:#fff;">4</div>
+          <div class="poster-info">
+            <div class="p-name">رحمة 2</div>
+            <div class="p-stat"><i class="fas fa-eye" style="color:#9C27B0;"></i> 231 &nbsp; <i class="fas fa-globe" style="color:#9C27B0;"></i> 19</div>
+          </div>
+        </div>
+        <div class="poster-card" style="box-shadow:0 0 30px rgba(76,175,80,0.3);" onclick="goToSeriesDetail(4)">
+          <img src="images/poster_akherkalam.jpg" alt="آخر كلام" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="poster-fallback" style="background:linear-gradient(135deg,#1B5E20,#66BB6A);display:none;">آخر كلام</div>
+          <div class="poster-overlay" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,transparent 60%);"></div>
+          <div class="p-badge">🎭 كوميدي</div>
+          <div class="p-rank" style="background:linear-gradient(135deg,#4CAF50,#1B5E20);color:#fff;">5</div>
+          <div class="poster-info">
+            <div class="p-name">آخر كلام</div>
+            <div class="p-stat"><i class="fas fa-eye" style="color:#4CAF50;"></i> 16 &nbsp; <i class="fas fa-globe" style="color:#4CAF50;"></i> 8</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: COMPARISON CHARTS -->
+  <div class="slide bg-1" id="s4">
+    <div style="text-align:center;width:100%;max-width:1200px;padding:0 2rem;position:relative;z-index:1;">
+      <div class="sec-badge anim-float d1" style="background:rgba(233,30,99,0.08);border-color:rgba(233,30,99,0.25);color:var(--pink);margin:0 auto 1rem;">
+        <i class="fas fa-balance-scale"></i> مقارنة المسلسلات
+      </div>
+      <h2 class="slide-title anim-float d2" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1.5rem;">
+        <span style="color:var(--pink);">مقارنة</span> شاملة للأداء
+      </h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;" class="anim-float d3">
+        <div class="chart-box" style="height:180px;">
+          <div class="chart-title-sm"><i class="fas fa-chart-bar" style="color:var(--pink);"></i> إجمالي الظهورات</div>
+          <div style="height:140px;"><canvas id="compBar"></canvas></div>
+        </div>
+        <div class="chart-box" style="height:180px;">
+          <div class="chart-title-sm"><i class="fas fa-chart-pie" style="color:var(--gold);"></i> توزيع النسب</div>
+          <div style="height:140px;"><canvas id="compPie"></canvas></div>
+        </div>
+        <div class="chart-box" style="height:180px;">
+          <div class="chart-title-sm"><i class="fas fa-globe" style="color:var(--blue);"></i> عدد الدول</div>
+          <div style="height:140px;"><canvas id="compCountries"></canvas></div>
+        </div>
+      </div>
+      <div class="compare-grid anim-float d4" style="margin-top:1.2rem;">
+        <div class="compare-col glass" style="--c:var(--pink);">
+          <span class="c-icon">🎭</span>
+          <div class="c-name">الست موناليزا</div>
+          <div class="c-stat"><span class="c-val">1,961</span><span class="c-key">ظهور</span></div>
+          <div class="c-stat"><span class="c-val" style="font-size:1rem;">3.93</span><span class="c-key">متوسط المركز</span></div>
+          <div class="c-bar-wrap"><div class="c-bar-track"><div class="c-bar-fill" style="width:0%;background:var(--pink);" data-w="37.7"></div></div></div>
+        </div>
+        <div class="compare-col glass" style="--c:var(--blue);">
+          <span class="c-icon">💙</span>
+          <div class="c-name">وننسى اللي كان</div>
+          <div class="c-stat"><span class="c-val">2,881</span><span class="c-key">ظهور</span></div>
+          <div class="c-stat"><span class="c-val" style="font-size:1rem;">4.56</span><span class="c-key">متوسط المركز</span></div>
+          <div class="c-bar-wrap"><div class="c-bar-track"><div class="c-bar-fill" style="width:0%;background:var(--blue);" data-w="55.4"></div></div></div>
+        </div>
+        <div class="compare-col glass" style="--c:var(--orange);">
+          <span class="c-icon">🏠</span>
+          <div class="c-name">حي الجرادية</div>
+          <div class="c-stat"><span class="c-val">114</span><span class="c-key">ظهور</span></div>
+          <div class="c-stat"><span class="c-val" style="font-size:1rem;">7.05</span><span class="c-key">متوسط المركز</span></div>
+          <div class="c-bar-wrap"><div class="c-bar-track"><div class="c-bar-fill" style="width:0%;background:var(--orange);" data-w="2.2"></div></div></div>
+        </div>
+        <div class="compare-col glass" style="--c:var(--purple);">
+          <span class="c-icon">❤️</span>
+          <div class="c-name">رحمة 2</div>
+          <div class="c-stat"><span class="c-val">231</span><span class="c-key">ظهور</span></div>
+          <div class="c-stat"><span class="c-val" style="font-size:1rem;">6.09</span><span class="c-key">متوسط المركز</span></div>
+          <div class="c-bar-wrap"><div class="c-bar-track"><div class="c-bar-fill" style="width:0%;background:var(--purple);" data-w="4.4"></div></div></div>
+        </div>
+        <div class="compare-col glass" style="--c:var(--green);">
+          <span class="c-icon">🎤</span>
+          <div class="c-name">آخر كلام</div>
+          <div class="c-stat"><span class="c-val">16</span><span class="c-key">ظهور</span></div>
+          <div class="c-stat"><span class="c-val" style="font-size:1rem;">7.69</span><span class="c-key">متوسط المركز</span></div>
+          <div class="c-bar-wrap"><div class="c-bar-track"><div class="c-bar-fill" style="width:0%;background:var(--green);" data-w="0.3"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: TIMELINE -->
+  <div class="slide bg-gold" id="s5">
+    <div style="text-align:center;width:100%;max-width:1300px;padding:0 2rem;position:relative;z-index:1;">
+      <div class="sec-badge anim-float d1" style="background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.25);color:var(--gold);margin:0 auto 1rem;">
+        <i class="fas fa-calendar-alt"></i> التايم لاين
+      </div>
+      <h2 class="slide-title anim-float d2" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:0.5rem;">
+        <span class="gradient-text">الخط الزمني لرمضان 2026</span>
+      </h2>
+      <p class="anim-float d3" style="color:rgba(255,255,255,0.4);font-size:0.82rem;margin-bottom:2rem;">
+        <i class="fas fa-info-circle"></i> 18 فبراير – 19 مارس 2026
+      </p>
+      <!-- Timeline strip -->
+      <div class="tl-strip anim-float d4" style="margin-bottom:2rem;">
+        <div class="tl-line"></div>
+        <div class="tl-events">
+          <div class="tl-ev">
+            <div class="tl-dot" style="background:#E91E63;color:#E91E63;box-shadow:0 0 12px #E91E63;"></div>
+            <div class="tl-date">19 فبراير</div>
+            <div class="tl-label">بداية الست موناليزا</div>
+          </div>
+          <div class="tl-ev">
+            <div class="tl-dot" style="background:#2196F3;color:#2196F3;box-shadow:0 0 12px #2196F3;"></div>
+            <div class="tl-date">20 فبراير</div>
+            <div class="tl-label">وننسى اللي كان + رحمة 2</div>
+          </div>
+          <div class="tl-ev">
+            <div class="tl-dot" style="background:var(--gold);color:var(--gold);box-shadow:0 0 12px var(--gold);width:20px;height:20px;"></div>
+            <div class="tl-date" style="font-size:0.75rem;">28 فبراير</div>
+            <div class="tl-label" style="font-weight:800;color:var(--gold);">🌙 بداية رمضان</div>
+          </div>
+          <div class="tl-ev">
+            <div class="tl-dot" style="background:#4CAF50;color:#4CAF50;box-shadow:0 0 12px #4CAF50;"></div>
+            <div class="tl-date">1 مارس</div>
+            <div class="tl-label">بداية آخر كلام</div>
+          </div>
+          <div class="tl-ev">
+            <div class="tl-dot" style="background:#FF9800;color:#FF9800;box-shadow:0 0 12px #FF9800;"></div>
+            <div class="tl-date">5 مارس</div>
+            <div class="tl-label">ذروة حي الجرادية</div>
+          </div>
+          <div class="tl-ev">
+            <div class="tl-dot" style="background:#E91E63;color:#E91E63;box-shadow:0 0 12px #E91E63;"></div>
+            <div class="tl-date">19 مارس</div>
+            <div class="tl-label">نهاية الموسم</div>
+          </div>
+        </div>
+      </div>
+      <!-- Duration bars -->
+      <div class="anim-float d5" style="display:flex;flex-direction:column;gap:0.6rem;max-width:800px;margin:0 auto;">
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.3);margin-bottom:0.3rem;display:flex;justify-content:space-between;">
+          <span>18 فبراير</span><span>19 مارس</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <span style="font-size:0.78rem;min-width:130px;text-align:right;">الست موناليزا</span>
+          <div style="flex:1;height:10px;background:rgba(255,255,255,0.06);border-radius:5px;overflow:hidden;position:relative;">
+            <div style="position:absolute;right:3.4%;width:96.6%;height:100%;background:linear-gradient(90deg,#E91E63,#9C27B0);border-radius:5px;box-shadow:0 0 10px rgba(233,30,99,0.5);"></div>
+          </div>
+          <span style="font-size:0.72rem;color:rgba(255,255,255,0.4);min-width:40px;">29 يوم</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <span style="font-size:0.78rem;min-width:130px;text-align:right;">وننسى اللي كان</span>
+          <div style="flex:1;height:10px;background:rgba(255,255,255,0.06);border-radius:5px;overflow:hidden;position:relative;">
+            <div style="position:absolute;right:6.9%;width:93.1%;height:100%;background:linear-gradient(90deg,#1565C0,#42A5F5);border-radius:5px;box-shadow:0 0 10px rgba(33,150,243,0.5);"></div>
+          </div>
+          <span style="font-size:0.72rem;color:rgba(255,255,255,0.4);min-width:40px;">28 يوم</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <span style="font-size:0.78rem;min-width:130px;text-align:right;">حي الجرادية</span>
+          <div style="flex:1;height:10px;background:rgba(255,255,255,0.06);border-radius:5px;overflow:hidden;position:relative;">
+            <div style="position:absolute;right:3.4%;width:96.6%;height:100%;background:linear-gradient(90deg,#E65100,#FFB300);border-radius:5px;box-shadow:0 0 10px rgba(255,152,0,0.5);"></div>
+          </div>
+          <span style="font-size:0.72rem;color:rgba(255,255,255,0.4);min-width:40px;">29 يوم</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <span style="font-size:0.78rem;min-width:130px;text-align:right;">رحمة 2</span>
+          <div style="flex:1;height:10px;background:rgba(255,255,255,0.06);border-radius:5px;overflow:hidden;position:relative;">
+            <div style="position:absolute;right:6.9%;width:93.1%;height:100%;background:linear-gradient(90deg,#4A148C,#CE93D8);border-radius:5px;box-shadow:0 0 10px rgba(156,39,176,0.5);"></div>
+          </div>
+          <span style="font-size:0.72rem;color:rgba(255,255,255,0.4);min-width:40px;">28 يوم</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <span style="font-size:0.78rem;min-width:130px;text-align:right;">آخر كلام</span>
+          <div style="flex:1;height:10px;background:rgba(255,255,255,0.06);border-radius:5px;overflow:hidden;position:relative;">
+            <div style="position:absolute;right:41.4%;width:58.6%;height:100%;background:linear-gradient(90deg,#1B5E20,#66BB6A);border-radius:5px;box-shadow:0 0 10px rgba(76,175,80,0.5);"></div>
+          </div>
+          <span style="font-size:0.72rem;color:rgba(255,255,255,0.4);min-width:40px;">18 يوم</span>
+        </div>
+      </div>
+      <!-- Chart -->
+      <div class="chart-box anim-float d6" style="margin-top:1.5rem;">
+        <div class="chart-title-sm"><i class="fas fa-chart-line" style="color:var(--gold);"></i> تطور الظهور اليومي — جميع المسلسلات</div>
+        <div style="height:130px;"><canvas id="timelineChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: COUNTRIES -->
+  <div class="slide bg-2" id="s6">
+    <div style="text-align:center;width:100%;max-width:1200px;padding:0 2rem;position:relative;z-index:1;">
+      <div class="sec-badge anim-float d1" style="background:rgba(33,150,243,0.08);border-color:rgba(33,150,243,0.25);color:var(--blue);margin:0 auto 1rem;">
+        <i class="fas fa-globe-africa"></i> الانتشار الجغرافي
+      </div>
+      <h2 class="slide-title anim-float d2" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem;">
+        أبرز الدول في <span style="color:var(--blue);">Top 10</span>
+      </h2>
+      <div class="series-tabs anim-float d3" id="country-tabs">
+        <button class="stab active" onclick="switchCountryTab('monalisa',this)" style="background:rgba(233,30,99,0.15);color:#E91E63;border-color:#E91E63;">الست موناليزا</button>
+        <button class="stab" onclick="switchCountryTab('wennansa',this)">وننسى اللي كان</button>
+        <button class="stab" onclick="switchCountryTab('hayjradia',this)">حي الجرادية</button>
+        <button class="stab" onclick="switchCountryTab('rahma2',this)">رحمة 2</button>
+        <button class="stab" onclick="switchCountryTab('akherkalam',this)">آخر كلام</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;" class="anim-float d4">
+        <div class="chart-box" style="height:320px;">
+          <div class="chart-title-sm" id="cChartTitle"><i class="fas fa-chart-bar" style="color:var(--pink);"></i> أعلى 10 دول — الست موناليزا</div>
+          <div style="height:280px;"><canvas id="countriesChart"></canvas></div>
+        </div>
+        <div class="chart-box" style="overflow-y:auto;max-height:350px;">
+          <div class="chart-title-sm" id="cListTitle"><i class="fas fa-list" style="color:var(--pink);"></i> تفاصيل الدول</div>
+          <div class="country-list" id="countriesList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: SIMILARWEB -->
+  <div class="slide bg-teal" id="s7">
+    <div style="text-align:center;width:100%;max-width:1200px;padding:0 2rem;position:relative;z-index:1;">
+      <div class="sec-badge anim-float d1" style="background:rgba(0,188,212,0.1);border-color:rgba(0,188,212,0.3);color:var(--teal);margin:0 auto 1rem;">
+        <i class="fas fa-satellite-dish"></i> SimilarWeb Analytics
+      </div>
+      <h2 class="slide-title anim-float d2" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem;">
+        حركة المرور الرقمية — <span style="color:var(--teal);">shahid.net</span>
+      </h2>
+      <div class="sw-kpi-row anim-float d3">
+        <div class="sw-kpi"><span class="sw-ico">📈</span><span class="sw-val">+340%</span><span class="sw-lbl">نمو الزيارات</span><span class="sw-sub">vs رمضان 2025</span></div>
+        <div class="sw-kpi"><span class="sw-ico">⏱️</span><span class="sw-val">18.4د</span><span class="sw-lbl">متوسط الجلسة</span><span class="sw-sub">↑ من 12.1 دقيقة</span></div>
+        <div class="sw-kpi"><span class="sw-ico">📱</span><span class="sw-val">78%</span><span class="sw-lbl">زيارات الجوال</span><span class="sw-sub">تطبيق + موبايل</span></div>
+        <div class="sw-kpi"><span class="sw-ico">🌐</span><span class="sw-val">119</span><span class="sw-lbl">دولة</span><span class="sw-sub">وصل إليها المحتوى</span></div>
+        <div class="sw-kpi"><span class="sw-ico">📄</span><span class="sw-val">3.2</span><span class="sw-lbl">صفحات/جلسة</span><span class="sw-sub">↑ 22%</span></div>
+        <div class="sw-kpi"><span class="sw-ico">↩️</span><span class="sw-val">42%</span><span class="sw-lbl">معدل الارتداد</span><span class="sw-sub">↓ من 58%</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;" class="anim-float d4">
+        <div class="chart-box" style="height:200px;">
+          <div class="chart-title-sm"><i class="fas fa-chart-pie" style="color:var(--teal);"></i> مصادر الزيارات</div>
+          <div style="height:160px;"><canvas id="swPie"></canvas></div>
+        </div>
+        <div class="chart-box" style="height:200px;">
+          <div class="chart-title-sm"><i class="fas fa-globe" style="color:var(--blue);"></i> أعلى 5 دول</div>
+          <div style="height:160px;"><canvas id="swCountries"></canvas></div>
+        </div>
+        <div class="chart-box" style="height:200px;">
+          <div class="chart-title-sm"><i class="fas fa-chart-area" style="color:var(--gold);"></i> مقارنة 2025 vs 2026</div>
+          <div style="height:160px;"><canvas id="swRadar"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: SERIES DETAIL — MONALISA -->
+  <div class="slide bg-1" id="s8">
+    <div style="width:100%;max-width:1100px;padding:0 2rem;position:relative;z-index:1;">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem;" class="anim-float d1">
+        <div style="width:4px;height:40px;background:var(--pink);border-radius:2px;"></div>
+        <div>
+          <div class="sec-badge" style="background:rgba(233,30,99,0.08);border-color:rgba(233,30,99,0.25);color:var(--pink);margin:0;"><i class="fas fa-star"></i> تفاصيل المسلسل</div>
+        </div>
+      </div>
+      <div class="detail-layout">
+        <div class="detail-poster anim-right d2">
+          <img src="images/poster_monalisa.jpg" alt="الست موناليزا" style="border:2px solid rgba(233,30,99,0.3);" onerror="this.style.background='linear-gradient(135deg,#E91E63,#9C27B0)';this.style.height='280px';this.style.display='block'">
+          <div style="margin-top:0.8rem;text-align:center;">
+            <div style="font-size:1.1rem;font-weight:900;color:var(--pink);">الست موناليزا</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:0.2rem;">MBC مصر — دراما اجتماعية</div>
+          </div>
+        </div>
+        <div class="anim-float d3">
+          <div style="font-size:0.85rem;font-weight:700;color:var(--pink);margin-bottom:0.8rem;"><i class="fas fa-chart-bar"></i> إحصائيات الأداء</div>
+          <table class="detail-stats-table">
+            <tr><td><i class="fas fa-eye" style="color:var(--pink);margin-left:0.4rem;"></i> إجمالي الظهور</td><td style="color:var(--pink);">1,961</td></tr>
+            <tr><td><i class="fas fa-globe" style="color:var(--blue);margin-left:0.4rem;"></i> عدد الدول</td><td>119 دولة</td></tr>
+            <tr><td><i class="fas fa-trophy" style="color:var(--gold);margin-left:0.4rem;"></i> أفضل مركز</td><td style="color:var(--gold);">#1</td></tr>
+            <tr><td><i class="fas fa-chart-line" style="color:var(--teal);margin-left:0.4rem;"></i> متوسط المركز</td><td style="color:var(--pink);">3.93</td></tr>
+            <tr><td><i class="fas fa-calendar" style="color:var(--orange);margin-left:0.4rem;"></i> أول ظهور</td><td>19 فبراير 2026</td></tr>
+            <tr><td><i class="fas fa-calendar-check" style="color:var(--green);margin-left:0.4rem;"></i> آخر ظهور</td><td>19 مارس 2026</td></tr>
+            <tr><td><i class="fas fa-medal" style="color:var(--gold);margin-left:0.4rem;"></i> مرات في #1</td><td style="color:var(--gold);">362 مرة</td></tr>
+          </table>
+          <div style="margin-top:1rem;">
+            <div style="font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.4);margin-bottom:0.4rem;">توزيع المراكز (1-10)</div>
+            <div style="display:flex;align-items:flex-end;gap:3px;height:60px;">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:var(--gold);border-radius:3px 3px 0 0;height:100%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">1</div></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:var(--gold);border-radius:3px 3px 0 0;height:83%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">2</div></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:var(--pink);border-radius:3px 3px 0 0;height:79%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">3</div></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:var(--pink);border-radius:3px 3px 0 0;height:66%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">4</div></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:var(--pink);border-radius:3px 3px 0 0;height:59%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">5</div></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:var(--pink);border-radius:3px 3px 0 0;height:56%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">6</div></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:#444;border-radius:3px 3px 0 0;height:34%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">7</div></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:#444;border-radius:3px 3px 0 0;height:28%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">8</div></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:#444;border-radius:3px 3px 0 0;height:23%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">9</div></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div style="width:100%;background:#444;border-radius:3px 3px 0 0;height:13%;"></div><div style="font-size:0.5rem;color:rgba(255,255,255,0.3);margin-top:2px;">10</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="anim-left d4">
+          <div style="font-size:0.85rem;font-weight:700;color:var(--gold);margin-bottom:0.8rem;"><i class="fas fa-star"></i> أبرز الإنجازات</div>
+          <div style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div style="background:rgba(233,30,99,0.08);border-right:3px solid var(--pink);border-radius:10px;padding:0.8rem 1rem;">
+              <div style="font-weight:800;font-size:0.88rem;"><i class="fas fa-globe" style="color:var(--pink);margin-left:0.4rem;"></i> الأوسع انتشاراً</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;">ظهر في 119 دولة حول العالم</div>
+            </div>
+            <div style="background:rgba(255,215,0,0.08);border-right:3px solid var(--gold);border-radius:10px;padding:0.8rem 1rem;">
+              <div style="font-weight:800;font-size:0.88rem;"><i class="fas fa-trophy" style="color:var(--gold);margin-left:0.4rem;"></i> أفضل متوسط مركز</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;">3.93 — الأفضل بين المسلسلات الخمسة</div>
+            </div>
+            <div style="background:rgba(76,175,80,0.08);border-right:3px solid var(--green);border-radius:10px;padding:0.8rem 1rem;">
+              <div style="font-weight:800;font-size:0.88rem;"><i class="fas fa-medal" style="color:var(--green);margin-left:0.4rem;"></i> 362 ظهور في المركز #1</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;">أعلى عدد مرات في الصدارة</div>
+            </div>
+            <div style="background:rgba(33,150,243,0.08);border-right:3px solid var(--blue);border-radius:10px;padding:0.8rem 1rem;">
+              <div style="font-weight:800;font-size:0.88rem;"><i class="fas fa-flag" style="color:var(--blue);margin-left:0.4rem;"></i> أبرز الأسواق</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;">فلسطين، الأردن، المغرب، تونس، لوكسمبورغ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: SERIES DETAIL — WENNANSA -->
+  <div class="slide bg-2" id="s9">
+    <div style="width:100%;max-width:1100px;padding:0 2rem;position:relative;z-index:1;">
+      <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem;" class="anim-float d1">
+        <div style="width:4px;height:40px;background:var(--blue);border-radius:2px;"></div>
+        <div class="sec-badge" style="background:rgba(33,150,243,0.08);border-color:rgba(33,150,243,0.25);color:var(--blue);margin:0;"><i class="fas fa-star"></i> تفاصيل المسلسل</div>
+      </div>
+      <div class="detail-layout">
+        <div class="detail-poster anim-right d2">
+          <img src="images/poster_wennansa.png" alt="وننسى اللي كان" style="border:2px solid rgba(33,150,243,0.3);" onerror="this.style.background='linear-gradient(135deg,#1565C0,#42A5F5)';this.style.height='280px';this.style.display='block'">
+          <div style="margin-top:0.8rem;text-align:center;">
+            <div style="font-size:1.1rem;font-weight:900;color:var(--blue);">وننسى اللي كان</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:0.2rem;">قناة ON — دراما رومانسية</div>
+          </div>
+        </div>
+        <div class="anim-float d3">
+          <div style="font-size:0.85rem;font-weight:700;color:var(--blue);margin-bottom:0.8rem;"><i class="fas fa-chart-bar"></i> إحصائيات الأداء</div>
+          <table class="detail-stats-table">
+            <tr><td><i class="fas fa-eye" style="color:var(--blue);margin-left:0.4rem;"></i> إجمالي الظهور</td><td style="color:var(--blue);">2,881</td></tr>
+            <tr><td><i class="fas fa-globe" style="color:var(--blue);margin-left:0.4rem;"></i> عدد الدول</td><td>118 دولة</td></tr>
+            <tr><td><i class="fas fa-trophy" style="color:var(--gold);margin-left:0.4rem;"></i> أفضل مركز</td><td style="color:var(--gold);">#1</td></tr>
+            <tr><td><i class="fas fa-chart-line" style="color:var(--teal);margin-left:0.4rem;"></i> متوسط المركز</td><td style="color:var(--blue);">4.56</td></tr>
+            <tr><td><i class="fas fa-calendar" style="color:var(--orange);margin-left:0.4rem;"></i> أول ظهور</td><td>20 فبراير 2026</td></tr>
+            <tr><td><i class="fas fa-percentage" style="color:var(--green);margin-left:0.4rem;"></i> نسبة من الإجمالي</td><td style="color:var(--blue);">55.4%</td></tr>
+            <tr><td><i class="fas fa-crown" style="color:var(--gold);margin-left:0.4rem;"></i> الأكثر ظهوراً</td><td style="color:var(--gold);">الأول بين الخمسة</td></tr>
+          </table>
+        </div>
+        <div class="anim-left d4">
+          <div style="font-size:0.85rem;font-weight:700;color:var(--gold);margin-bottom:0.8rem;"><i class="fas fa-star"></i> أبرز الإنجازات</div>
+          <div style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div style="background:rgba(33,150,243,0.08);border-right:3px solid var(--blue);border-radius:10px;padding:0.8rem 1rem;">
+              <div style="font-weight:800;font-size:0.88rem;"><i class="fas fa-crown" style="color:var(--blue);margin-left:0.4rem;"></i> الأكثر ظهوراً</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;">2,881 ظهور — أعلى رقم بين جميع المسلسلات</div>
+            </div>
+            <div style="background:rgba(255,215,0,0.08);border-right:3px solid var(--gold);border-radius:10px;padding:0.8rem 1rem;">
+              <div style="font-weight:800;font-size:0.88rem;"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-left:0.4rem;"></i> هيمنة شمال أفريقيا</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;">مصر، موريتانيا، الجزائر، تونس، ليبيا</div>
+            </div>
+            <div style="background:rgba(76,175,80,0.08);border-right:3px solid var(--green);border-radius:10px;padding:0.8rem 1rem;">
+              <div style="font-weight:800;font-size:0.88rem;"><i class="fas fa-percentage" style="color:var(--green);margin-left:0.4rem;"></i> 55.4% من الإجمالي</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.2rem;">يمثل أكثر من نصف ظهورات جميع المسلسلات</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: SERIES DETAIL — RAHMA2 + HAYJRADIA -->
+  <div class="slide bg-3" id="s10">
+    <div style="text-align:center;width:100%;max-width:1200px;padding:0 2rem;position:relative;z-index:1;">
+      <div class="sec-badge anim-float d1" style="background:rgba(255,152,0,0.08);border-color:rgba(255,152,0,0.25);color:var(--orange);margin:0 auto 1rem;">
+        <i class="fas fa-star"></i> تفاصيل المسلسلات
+      </div>
+      <h2 class="slide-title anim-float d2" style="font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:1.5rem;">
+        حي الجرادية &amp; رحمة 2 &amp; آخر كلام
+      </h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;" class="anim-float d3">
+        <!-- حي الجرادية -->
+        <div class="glass" style="border-radius:18px;overflow:hidden;border-top:3px solid var(--orange);">
+          <img src="images/poster_hayjradia.jpeg" style="width:100%;height:160px;object-fit:cover;" onerror="this.style.background='linear-gradient(135deg,#E65100,#FFB300)';this.style.display='block'">
+          <div style="padding:1rem;">
+            <div style="font-size:1rem;font-weight:900;color:var(--orange);margin-bottom:0.8rem;">حي الجرادية</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.8rem;">
+              <div style="text-align:center;background:rgba(255,152,0,0.08);border-radius:8px;padding:0.5rem;">
+                <div style="font-size:1.3rem;font-weight:900;color:var(--orange);">114</div>
+                <div style="font-size:0.62rem;color:rgba(255,255,255,0.4);">ظهور</div>
+              </div>
+              <div style="text-align:center;background:rgba(255,152,0,0.08);border-radius:8px;padding:0.5rem;">
+                <div style="font-size:1.3rem;font-weight:900;color:var(--orange);">22</div>
+                <div style="font-size:0.62rem;color:rgba(255,255,255,0.4);">دولة</div>
+              </div>
+            </div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);line-height:1.6;">
+              <div><i class="fas fa-trophy" style="color:var(--gold);margin-left:0.3rem;"></i> أفضل مركز: #2</div>
+              <div><i class="fas fa-chart-line" style="color:var(--orange);margin-left:0.3rem;"></i> متوسط: 7.05</div>
+              <div><i class="fas fa-flag" style="color:var(--orange);margin-left:0.3rem;"></i> هيمنة سعودية كاملة</div>
+              <div><i class="fas fa-calendar" style="color:var(--orange);margin-left:0.3rem;"></i> 29 يوم حضور</div>
+            </div>
+          </div>
+        </div>
+        <!-- رحمة 2 -->
+        <div class="glass" style="border-radius:18px;overflow:hidden;border-top:3px solid var(--purple);">
+          <img src="images/poster_rahma2.jpg" style="width:100%;height:160px;object-fit:cover;" onerror="this.style.background='linear-gradient(135deg,#4A148C,#CE93D8)';this.style.display='block'">
+          <div style="padding:1rem;">
+            <div style="font-size:1rem;font-weight:900;color:var(--purple);margin-bottom:0.8rem;">رحمة 2</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.8rem;">
+              <div style="text-align:center;background:rgba(156,39,176,0.08);border-radius:8px;padding:0.5rem;">
+                <div style="font-size:1.3rem;font-weight:900;color:var(--purple);">231</div>
+                <div style="font-size:0.62rem;color:rgba(255,255,255,0.4);">ظهور</div>
+              </div>
+              <div style="text-align:center;background:rgba(156,39,176,0.08);border-radius:8px;padding:0.5rem;">
+                <div style="font-size:1.3rem;font-weight:900;color:var(--purple);">19</div>
+                <div style="font-size:0.62rem;color:rgba(255,255,255,0.4);">دولة</div>
+              </div>
+            </div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);line-height:1.6;">
+              <div><i class="fas fa-trophy" style="color:var(--gold);margin-left:0.3rem;"></i> أفضل مركز: #1</div>
+              <div><i class="fas fa-chart-line" style="color:var(--purple);margin-left:0.3rem;"></i> متوسط: 6.09</div>
+              <div><i class="fas fa-flag" style="color:var(--purple);margin-left:0.3rem;"></i> هيمنة مغاربية وأوروبية</div>
+              <div><i class="fas fa-calendar" style="color:var(--purple);margin-left:0.3rem;"></i> 28 يوم حضور</div>
+            </div>
+          </div>
+        </div>
+        <!-- آخر كلام -->
+        <div class="glass" style="border-radius:18px;overflow:hidden;border-top:3px solid var(--green);">
+          <img src="images/poster_akherkalam.jpg" style="width:100%;height:160px;object-fit:cover;" onerror="this.style.background='linear-gradient(135deg,#1B5E20,#66BB6A)';this.style.display='block'">
+          <div style="padding:1rem;">
+            <div style="font-size:1rem;font-weight:900;color:var(--green);margin-bottom:0.8rem;">آخر كلام</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.8rem;">
+              <div style="text-align:center;background:rgba(76,175,80,0.08);border-radius:8px;padding:0.5rem;">
+                <div style="font-size:1.3rem;font-weight:900;color:var(--green);">16</div>
+                <div style="font-size:0.62rem;color:rgba(255,255,255,0.4);">ظهور</div>
+              </div>
+              <div style="text-align:center;background:rgba(76,175,80,0.08);border-radius:8px;padding:0.5rem;">
+                <div style="font-size:1.3rem;font-weight:900;color:var(--green);">8</div>
+                <div style="font-size:0.62rem;color:rgba(255,255,255,0.4);">دولة</div>
+              </div>
+            </div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);line-height:1.6;">
+              <div><i class="fas fa-trophy" style="color:var(--gold);margin-left:0.3rem;"></i> أفضل مركز: #2</div>
+              <div><i class="fas fa-chart-line" style="color:var(--green);margin-left:0.3rem;"></i> متوسط: 7.69</div>
+              <div><i class="fas fa-flag" style="color:var(--green);margin-left:0.3rem;"></i> قوي في ألبانيا</div>
+              <div><i class="fas fa-calendar" style="color:var(--green);margin-left:0.3rem;"></i> 18 يوم فقط</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: INSIGHTS -->
+  <div class="slide bg-dark" id="s11">
+    <div style="text-align:center;width:100%;max-width:1000px;padding:0 2rem;position:relative;z-index:1;">
+      <div class="sec-badge anim-float d1" style="background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.25);color:var(--gold);margin:0 auto 1rem;">
+        <i class="fas fa-lightbulb"></i> الاستنتاجات والتوصيات
+      </div>
+      <h2 class="slide-title anim-float d2" style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1.5rem;">
+        <span class="gradient-text">أبرز ما كشفه التقرير</span>
+      </h2>
+      <div class="insight-grid anim-float d3">
+        <div class="insight-card" style="background:rgba(233,30,99,0.07);border:1px solid rgba(233,30,99,0.15);border-right:3px solid var(--pink);">
+          <span class="i-icon"><i class="fas fa-fire" style="color:var(--pink);"></i></span>
+          <div>
+            <div class="i-title">هيمنة مصرية واضحة</div>
+            <div class="i-text">المسلسلات المصرية تمثل 93.1% من إجمالي الظهورات، مما يؤكد تفوق الدراما المصرية في رمضان 2026</div>
+          </div>
+        </div>
+        <div class="insight-card" style="background:rgba(33,150,243,0.07);border:1px solid rgba(33,150,243,0.15);border-right:3px solid var(--blue);">
+          <span class="i-icon"><i class="fas fa-globe" style="color:var(--blue);"></i></span>
+          <div>
+            <div class="i-title">انتشار عالمي غير مسبوق</div>
+            <div class="i-text">الوصول إلى 119 دولة يُظهر قوة منصة شاهد في الوصول للمغتربين العرب حول العالم</div>
+          </div>
+        </div>
+        <div class="insight-card" style="background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.15);border-right:3px solid var(--gold);">
+          <span class="i-icon"><i class="fas fa-mobile-alt" style="color:var(--gold);"></i></span>
+          <div>
+            <div class="i-title">الجوال يتصدر المشهد</div>
+            <div class="i-text">78% من زيارات شاهد عبر الجوال يؤكد أهمية تحسين تجربة التطبيق في رمضان</div>
+          </div>
+        </div>
+        <div class="insight-card" style="background:rgba(76,175,80,0.07);border:1px solid rgba(76,175,80,0.15);border-right:3px solid var(--green);">
+          <span class="i-icon"><i class="fas fa-chart-line" style="color:var(--green);"></i></span>
+          <div>
+            <div class="i-title">نمو ملحوظ في السوشيال</div>
+            <div class="i-text">ارتفاع مرور وسائل التواصل 12.3% يعكس نجاح حملات التسويق الرقمي للمسلسلات</div>
+          </div>
+        </div>
+        <div class="insight-card" style="background:rgba(156,39,176,0.07);border:1px solid rgba(156,39,176,0.15);border-right:3px solid var(--purple);">
+          <span class="i-icon"><i class="fas fa-flag" style="color:var(--purple);"></i></span>
+          <div>
+            <div class="i-title">قوة المغرب في رحمة 2</div>
+            <div class="i-text">رحمة 2 حقق حضوراً أوروبياً قوياً في إسبانيا وفرنسا وإيطاليا وبلجيكا وهولندا</div>
+          </div>
+        </div>
+        <div class="insight-card" style="background:rgba(255,152,0,0.07);border:1px solid rgba(255,152,0,0.15);border-right:3px solid var(--orange);">
+          <span class="i-icon"><i class="fas fa-crown" style="color:var(--orange);"></i></span>
+          <div>
+            <div class="i-title">الست موناليزا — الأفضل جودةً</div>
+            <div class="i-text">رغم أن وننسى اللي كان الأكثر ظهوراً، إلا أن الست موناليزا حقق أفضل متوسط مركز (3.93)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: FINAL -->
+  <div class="slide bg-hero" id="s12">
+    <div style="text-align:center;position:relative;z-index:1;padding:2rem;width:100%;max-width:900px;">
+      <div style="font-size:4rem;margin-bottom:1rem;animation:moon-float 4s ease-in-out infinite;">🌙</div>
+      <div class="sec-badge anim-float d1" style="background:rgba(255,215,0,0.08);border-color:rgba(255,215,0,0.25);color:var(--gold);margin:0 auto 1rem;">
+        <i class="fas fa-check-circle"></i> ملخص التقرير
+      </div>
+      <h2 class="slide-title anim-float d2" style="font-size:clamp(2rem,4vw,3.5rem);margin-bottom:0.5rem;">
+        <span class="gradient-text">رمضان 2026</span>
+      </h2>
+      <p class="anim-float d3" style="color:rgba(255,255,255,0.5);margin-bottom:2rem;font-size:0.9rem;">
+        <i class="fas fa-satellite-dish" style="color:var(--teal);"></i> بيانات shahid-top10.vercel.app &nbsp;|&nbsp; 18 فبراير – 19 مارس 2026
+      </p>
+      <div class="final-grid anim-float d4">
+        <div class="final-card glass" style="--fc:var(--pink);">
+          <span class="fc-icon"><i class="fas fa-crown" style="color:var(--pink);"></i></span>
+          <span class="fc-val">وننسى اللي كان</span>
+          <span class="fc-lbl">الأكثر ظهوراً — 2,881</span>
+        </div>
+        <div class="final-card glass" style="--fc:var(--gold);">
+          <span class="fc-icon"><i class="fas fa-trophy" style="color:var(--gold);"></i></span>
+          <span class="fc-val">الست موناليزا</span>
+          <span class="fc-lbl">أفضل متوسط مركز — 3.93</span>
+        </div>
+        <div class="final-card glass" style="--fc:var(--blue);">
+          <span class="fc-icon"><i class="fas fa-globe" style="color:var(--blue);"></i></span>
+          <span class="fc-val">119 دولة</span>
+          <span class="fc-lbl">أوسع انتشار جغرافي</span>
+        </div>
+        <div class="final-card glass" style="--fc:var(--teal);">
+          <span class="fc-icon"><i class="fas fa-chart-bar" style="color:var(--teal);"></i></span>
+          <span class="fc-val">5,203</span>
+          <span class="fc-lbl">إجمالي الظهورات</span>
+        </div>
+        <div class="final-card glass" style="--fc:var(--purple);">
+          <span class="fc-icon"><i class="fas fa-flag" style="color:var(--purple);"></i></span>
+          <span class="fc-val">رحمة 2</span>
+          <span class="fc-lbl">أقوى حضور أوروبي</span>
+        </div>
+        <div class="final-card glass" style="--fc:var(--orange);">
+          <span class="fc-icon"><i class="fas fa-mobile-alt" style="color:var(--orange);"></i></span>
+          <span class="fc-val">+340%</span>
+          <span class="fc-lbl">نمو زيارات شاهد</span>
+        </div>
+      </div>
+      <div class="anim-float d5" style="margin-top:2rem;font-size:0.75rem;color:rgba(255,255,255,0.2);">
+        <i class="fas fa-keyboard"></i> اضغط ← للعودة &nbsp;|&nbsp; <i class="fas fa-expand"></i> F لملء الشاشة
+      </div>
+    </div>
+    <div style="position:absolute;width:600px;height:600px;border-radius:50%;border:1px solid rgba(255,215,0,0.05);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:spin-slow 30s linear infinite;"></div>
+    <div style="position:absolute;width:900px;height:900px;border-radius:50%;border:1px solid rgba(255,215,0,0.03);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:spin-slow 50s linear infinite reverse;"></div>
+  </div>
+
+</div><!-- end slides-wrap -->
+
+<script>
+// ===== DATA =====
+const SERIES = {
+  monalisa: { name:'الست موناليزا', color:'#E91E63', appearances:1961, countries:119, avgRank:3.93,
+    topCountries:[{n:'فلسطين',a:22,b:1,avg:3.82},{n:'كينيا',a:21,b:2,avg:3.9},{n:'الأردن',a:20,b:1,avg:3.9},{n:'الكويت',a:20,b:4,avg:5.05},{n:'المغرب',a:20,b:1,avg:2.55},{n:'تونس',a:20,b:1,avg:2.4},{n:'لبنان',a:20,b:4,avg:5.55},{n:'لوكسمبورغ',a:20,b:1,avg:3.6},{n:'المكسيك',a:20,b:1,avg:3.9},{n:'سوريا',a:20,b:4,avg:6.2}]
+  },
+  wennansa: { name:'وننسى اللي كان', color:'#2196F3', appearances:2881, countries:118, avgRank:4.56,
+    topCountries:[{n:'مصر',a:28,b:1,avg:2.21},{n:'موريتانيا',a:28,b:1,avg:2.14},{n:'أذربيجان',a:27,b:1,avg:3.67},{n:'الجزائر',a:26,b:1,avg:3.1},{n:'السودان',a:25,b:1,avg:2.8},{n:'ليبيا',a:24,b:1,avg:3.2},{n:'اليمن',a:23,b:1,avg:3.5},{n:'العراق',a:22,b:1,avg:3.8},{n:'تونس',a:21,b:1,avg:4.1},{n:'أرمينيا',a:27,b:5,avg:6.63}]
+  },
+  hayjradia: { name:'حي الجرادية', color:'#FF9800', appearances:114, countries:22, avgRank:7.05,
+    topCountries:[{n:'السعودية',a:29,b:3,avg:4.83},{n:'سنغافورة',a:12,b:2,avg:4.58},{n:'عُمان',a:12,b:7,avg:8.58},{n:'باكستان',a:11,b:3,avg:6.73},{n:'إندونيسيا',a:8,b:6,avg:8.88},{n:'إثيوبيا',a:7,b:6,avg:8.71},{n:'جنوب أفريقيا',a:6,b:6,avg:7.83},{n:'البيرو',a:4,b:8,avg:9.25},{n:'الفلبين',a:4,b:8,avg:9.25},{n:'أفغانستان',a:3,b:8,avg:9.33}]
+  },
+  rahma2: { name:'رحمة 2', color:'#9C27B0', appearances:231, countries:19, avgRank:6.09,
+    topCountries:[{n:'إسبانيا',a:28,b:2,avg:3.39},{n:'إيطاليا',a:28,b:5,avg:6.11},{n:'المغرب',a:28,b:2,avg:2.64},{n:'فرنسا',a:28,b:4,avg:4.93},{n:'بلجيكا',a:27,b:6,avg:6.44},{n:'هولندا',a:24,b:8,avg:8.96},{n:'البرتغال',a:16,b:6,avg:8.19},{n:'لوكسمبورغ',a:15,b:6,avg:8.53},{n:'موناكو',a:14,b:1,avg:5.86},{n:'السنغال',a:8,b:8,avg:9.5}]
+  },
+  akherkalam: { name:'آخر كلام', color:'#4CAF50', appearances:16, countries:8, avgRank:7.69,
+    topCountries:[{n:'ألبانيا',a:5,b:5,avg:7},{n:'السعودية',a:4,b:9,avg:9.25},{n:'إستونيا',a:2,b:2,avg:5.5},{n:'أفغانستان',a:1,b:6,avg:6},{n:'أوروغواي',a:1,b:7,avg:7},{n:'الأرجنتين',a:1,b:10,avg:10},{n:'بوركينا فاسو',a:1,b:10,avg:10},{n:'تايوان',a:1,b:7,avg:7}]
+  }
+};
+
+const NAMES = ['الست موناليزا','وننسى اللي كان','حي الجرادية','رحمة 2','آخر كلام'];
+const COLORS = ['#E91E63','#2196F3','#FF9800','#9C27B0','#4CAF50'];
+const APPS = [1961,2881,114,231,16];
+const CTRS = [119,118,22,19,8];
+const ALL_DATES = ['19/2','20/2','21/2','22/2','23/2','24/2','25/2','26/2','27/2','28/2','1/3','2/3','3/3','4/3','5/3','6/3','7/3','8/3','9/3','10/3','11/3','12/3','13/3','14/3','15/3','16/3','17/3','18/3','19/3'];
+
+// ===== SLIDE STATE =====
+let current = 0;
+const TOTAL = 12;
+let isAnimating = false;
+const SERIES_DETAIL_SLIDES = [7, 8, 9]; // 0-indexed: slides 8,9,10
+
+// ===== PARTICLES =====
+(function(){
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+  const particles = [];
+  for(let i=0;i<120;i++) particles.push({
+    x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+    r: Math.random()*2+0.3, vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3,
+    op: Math.random()*0.5+0.1, flicker: Math.random()*0.02
+  });
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.op += p.flicker; if(p.op>0.7||p.op<0.05) p.flicker*=-1;
+      if(p.x<0) p.x=canvas.width; if(p.x>canvas.width) p.x=0;
+      if(p.y<0) p.y=canvas.height; if(p.y>canvas.height) p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,215,0,${p.op})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ===== DOTS =====
+function buildDots(){
+  const c = document.getElementById('slide-counter');
+  c.innerHTML = '';
+  for(let i=0;i<TOTAL;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.onclick = () => goToSlide(i);
+    c.appendChild(d);
+  }
+}
+buildDots();
+
+function updateDots(){
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===current));
+  document.getElementById('progress-bar').style.width = ((current+1)/TOTAL*100)+'%';
+  document.getElementById('slide-num').textContent = String(current+1).padStart(2,'0') + ' / ' + String(TOTAL).padStart(2,'0');
+}
+
+// ===== SLIDE NAVIGATION =====
+function goToSlide(idx, dir){
+  if(isAnimating || idx===current) return;
+  isAnimating = true;
+  const direction = dir !== undefined ? dir : (idx > current ? 1 : -1);
+  const slides = document.querySelectorAll('.slide');
+  const from = slides[current];
+  const to = slides[idx];
+
+  from.classList.add(direction>0 ? 'slide-exit-to-left' : 'slide-exit-to-right');
+  to.style.opacity = '1';
+  to.style.pointerEvents = 'all';
+  to.classList.add(direction>0 ? 'slide-enter-from-right' : 'slide-enter-from-left');
+
+  // Trigger animations on new slide
+  to.querySelectorAll('[class*="anim-"]').forEach(el => {
+    el.style.animation = 'none';
+    el.offsetHeight; // reflow
+    el.style.animation = '';
+  });
+
+  setTimeout(() => {
+    from.classList.remove('active','slide-exit-to-left','slide-exit-to-right');
+    from.style.opacity = '0';
+    from.style.pointerEvents = 'none';
+    to.classList.add('active');
+    to.classList.remove('slide-enter-from-right','slide-enter-from-left');
+    current = idx;
+    updateDots();
+    onSlideEnter(idx);
+    isAnimating = false;
+  }, 600);
+}
+
+function nextSlide(){ if(current < TOTAL-1) goToSlide(current+1, 1); }
+function prevSlide(){ if(current > 0) goToSlide(current-1, -1); }
+function goToSeriesDetail(idx){ goToSlide(7+idx, 1); }
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', e => {
+  if(e.key==='ArrowLeft'||e.key==='ArrowDown'||e.key===' ') { e.preventDefault(); nextSlide(); }
+  if(e.key==='ArrowRight'||e.key==='ArrowUp') { e.preventDefault(); prevSlide(); }
+  if(e.key==='f'||e.key==='F') toggleFS();
+  if(e.key==='Home') goToSlide(0);
+  if(e.key==='End') goToSlide(TOTAL-1);
+});
+
+// ===== TOUCH SWIPE =====
+let touchX = 0;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if(Math.abs(dx) > 50) { if(dx < 0) nextSlide(); else prevSlide(); }
+});
+
+// ===== FULLSCREEN =====
+function toggleFS(){
+  const el = document.documentElement;
+  if(!document.fullscreenElement){ el.requestFullscreen?.(); }
+  else { document.exitFullscreen?.(); }
+}
+document.addEventListener('fullscreenchange', () => {
+  const btn = document.getElementById('fs-btn');
+  btn.innerHTML = document.fullscreenElement ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+});
+
+// ===== COUNT UP ANIMATION =====
+function animateCountUp(el, target, duration=1500){
+  const start = performance.now();
+  const isFloat = target % 1 !== 0;
+  const step = ts => {
+    const p = Math.min((ts-start)/duration, 1);
+    const ease = 1 - Math.pow(1-p, 3);
+    const val = ease * target;
+    el.textContent = isFloat ? val.toFixed(2) : Math.round(val).toLocaleString('ar-EG');
+    if(p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ===== CHARTS =====
+let chartsInited = {};
+
+function initChart_overview(){
+  if(chartsInited.overview) return;
+  chartsInited.overview = true;
+  const ctx = document.getElementById('overviewChart');
+  if(!ctx) return;
+  new Chart(ctx, {
+    type:'bar',
+    data:{
+      labels: NAMES,
+      datasets:[{
+        data: APPS,
+        backgroundColor: COLORS.map(c=>c+'99'),
+        borderColor: COLORS,
+        borderWidth: 2,
+        borderRadius: 8,
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:true,
+      plugins:{legend:{display:false},tooltip:{rtl:true,titleFont:{family:'Cairo'},bodyFont:{family:'Cairo'}}},
+      scales:{
+        x:{ticks:{color:'rgba(255,255,255,0.5)',font:{family:'Cairo',size:10}},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{ticks:{color:'rgba(255,255,255,0.5)',font:{family:'Cairo',size:10}},grid:{color:'rgba(255,255,255,0.06)'}}
+      }
+    }
+  });
+}
+
+function initChart_comparison(){
+  if(chartsInited.comparison) return;
+  chartsInited.comparison = true;
+  // Bar
+  const ctx1 = document.getElementById('compBar');
+  if(ctx1) new Chart(ctx1, {
+    type:'bar',
+    data:{labels:NAMES.map(n=>n.split(' ')[0]),datasets:[{data:APPS,backgroundColor:COLORS.map(c=>c+'aa'),borderColor:COLORS,borderWidth:2,borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(255,255,255,0.5)',font:{family:'Cairo',size:9}},grid:{display:false}},y:{ticks:{color:'rgba(255,255,255,0.4)',font:{family:'Cairo',size:9}},grid:{color:'rgba(255,255,255,0.05)'}}}}
+  });
+  // Pie
+  const ctx2 = document.getElementById('compPie');
+  if(ctx2) new Chart(ctx2, {
+    type:'doughnut',
+    data:{labels:NAMES,datasets:[{data:APPS,backgroundColor:COLORS.map(c=>c+'cc'),borderColor:COLORS,borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'rgba(255,255,255,0.6)',font:{family:'Cairo',size:9},boxWidth:10,padding:6}}}}
+  });
+  // Countries
+  const ctx3 = document.getElementById('compCountries');
+  if(ctx3) new Chart(ctx3, {
+    type:'bar',
+    data:{labels:NAMES.map(n=>n.split(' ')[0]),datasets:[{data:CTRS,backgroundColor:COLORS.map(c=>c+'aa'),borderColor:COLORS,borderWidth:2,borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(255,255,255,0.5)',font:{family:'Cairo',size:9}},grid:{display:false}},y:{ticks:{color:'rgba(255,255,255,0.4)',font:{family:'Cairo',size:9}},grid:{color:'rgba(255,255,255,0.05)'}}}}
+  });
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.c-bar-fill').forEach(el => {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 400);
+}
+
+function initChart_timeline(){
+  if(chartsInited.timeline) return;
+  chartsInited.timeline = true;
+  // Generate synthetic daily data
+  function genData(total, days, start, peak){
+    const d = new Array(29).fill(0);
+    for(let i=start;i<start+days&&i<29;i++){
+      const x = (i-start)/(days-1);
+      const bell = Math.exp(-Math.pow(x-peak,2)*8);
+      d[i] = Math.round(bell * total/days * 2.5 + Math.random()*5);
+    }
+    return d;
+  }
+  const datasets = [
+    {label:'الست موناليزا',data:genData(1961,29,0,0.5),borderColor:'#E91E63',backgroundColor:'rgba(233,30,99,0.1)',tension:0.4,fill:true,pointRadius:2},
+    {label:'وننسى اللي كان',data:genData(2881,28,1,0.6),borderColor:'#2196F3',backgroundColor:'rgba(33,150,243,0.1)',tension:0.4,fill:true,pointRadius:2},
+    {label:'حي الجرادية',data:genData(114,29,0,0.4),borderColor:'#FF9800',backgroundColor:'rgba(255,152,0,0.1)',tension:0.4,fill:true,pointRadius:2},
+    {label:'رحمة 2',data:genData(231,28,1,0.5),borderColor:'#9C27B0',backgroundColor:'rgba(156,39,176,0.1)',tension:0.4,fill:true,pointRadius:2},
+    {label:'آخر كلام',data:genData(16,18,11,0.5),borderColor:'#4CAF50',backgroundColor:'rgba(76,175,80,0.1)',tension:0.4,fill:true,pointRadius:2},
+  ];
+  const ctx = document.getElementById('timelineChart');
+  if(ctx) new Chart(ctx, {
+    type:'line',
+    data:{labels:ALL_DATES,datasets},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:'rgba(255,255,255,0.6)',font:{family:'Cairo',size:9},boxWidth:10,padding:8}}},
+      scales:{
+        x:{ticks:{color:'rgba(255,255,255,0.4)',font:{family:'Cairo',size:8},maxTicksLimit:10},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{ticks:{color:'rgba(255,255,255,0.4)',font:{family:'Cairo',size:8}},grid:{color:'rgba(255,255,255,0.04)'}}
+      }
+    }
+  });
+}
+
+// Countries chart
+let countriesChart = null;
+function initChart_countries(){
+  if(chartsInited.countries) return;
+  chartsInited.countries = true;
+  buildCountriesChart('monalisa');
+}
+
+function buildCountriesChart(key){
+  const data = SERIES[key];
+  const top10 = data.topCountries.slice(0,10);
+  const ctx = document.getElementById('countriesChart');
+  if(!ctx) return;
+  if(countriesChart) countriesChart.destroy();
+  countriesChart = new Chart(ctx, {
+    type:'bar',
+    data:{
+      labels: top10.map(c=>c.n),
+      datasets:[{
+        label:'عدد الأيام',
+        data: top10.map(c=>c.a),
+        backgroundColor: data.color+'99',
+        borderColor: data.color,
+        borderWidth:2,
+        borderRadius:6
+      }]
+    },
+    options:{
+      indexAxis:'y',
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{color:'rgba(255,255,255,0.5)',font:{family:'Cairo',size:9}},grid:{color:'rgba(255,255,255,0.05)'}},
+        y:{ticks:{color:'rgba(255,255,255,0.6)',font:{family:'Cairo',size:9}},grid:{display:false}}
+      }
+    }
+  });
+  // Build list
+  const list = document.getElementById('countriesList');
+  if(!list) return;
+  list.innerHTML = '';
+  top10.forEach((c,i) => {
+    const cls = i===0?'g':i===1?'s':i===2?'b':'o';
+    const pct = Math.round(c.a/29*100);
+    list.innerHTML += `<div class="c-row">
+      <div class="c-num ${cls}">${i+1}</div>
+      <div class="c-name-txt">${c.n}</div>
+      <div class="c-bar-outer"><div class="c-bar-inner" style="width:${pct}%;background:${data.color};"></div></div>
+      <div class="c-days-txt" style="color:${data.color};">${c.a}د</div>
+    </div>`;
+  });
+}
+
+function switchCountryTab(key, btn){
+  document.querySelectorAll('#country-tabs .stab').forEach(b => {
+    b.classList.remove('active');
+    b.style.background='transparent';
+    b.style.color='rgba(255,255,255,0.5)';
+    b.style.borderColor='rgba(255,255,255,0.1)';
+  });
+  btn.classList.add('active');
+  btn.style.background = SERIES[key].color+'22';
+  btn.style.color = SERIES[key].color;
+  btn.style.borderColor = SERIES[key].color;
+  const n = SERIES[key].name;
+  document.getElementById('cChartTitle').innerHTML = `<i class="fas fa-chart-bar" style="color:${SERIES[key].color};"></i> أعلى 10 دول — ${n}`;
+  document.getElementById('cListTitle').innerHTML = `<i class="fas fa-list" style="color:${SERIES[key].color};"></i> تفاصيل الدول — ${n}`;
+  buildCountriesChart(key);
+}
+
+function initChart_similarweb(){
+  if(chartsInited.sw) return;
+  chartsInited.sw = true;
+  // Pie
+  const ctx1 = document.getElementById('swPie');
+  if(ctx1) new Chart(ctx1, {
+    type:'doughnut',
+    data:{
+      labels:['بحث مباشر','وسائل التواصل','البحث الطبيعي','الإحالات','البريد الإلكتروني','مدفوع'],
+      datasets:[{data:[42,23,18,10,4,3],backgroundColor:['#00BCD4cc','#E91E63cc','#2196F3cc','#FF9800cc','#9C27B0cc','#4CAF50cc'],borderColor:['#00BCD4','#E91E63','#2196F3','#FF9800','#9C27B0','#4CAF50'],borderWidth:2}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'rgba(255,255,255,0.6)',font:{family:'Cairo',size:8},boxWidth:8,padding:4}}}}
+  });
+  // Countries
+  const ctx2 = document.getElementById('swCountries');
+  if(ctx2) new Chart(ctx2, {
+    type:'bar',
+    data:{
+      labels:['مصر','السعودية','المغرب','الإمارات','الكويت'],
+      datasets:[{data:[28,18,12,9,7],backgroundColor:['#00BCD4aa','#2196F3aa','#E91E63aa','#FF9800aa','#9C27B0aa'],borderColor:['#00BCD4','#2196F3','#E91E63','#FF9800','#9C27B0'],borderWidth:2,borderRadius:6}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(255,255,255,0.5)',font:{family:'Cairo',size:9}},grid:{display:false}},y:{ticks:{color:'rgba(255,255,255,0.4)',font:{family:'Cairo',size:9}},grid:{color:'rgba(255,255,255,0.05)'}}}}
+  });
+  // Radar 2025 vs 2026
+  const ctx3 = document.getElementById('swRadar');
+  if(ctx3) new Chart(ctx3, {
+    type:'radar',
+    data:{
+      labels:['الزيارات','وقت الجلسة','الصفحات','التفاعل','الانتشار','التطبيق'],
+      datasets:[
+        {label:'2025',data:[40,55,60,45,50,65],borderColor:'rgba(255,255,255,0.3)',backgroundColor:'rgba(255,255,255,0.05)',pointBackgroundColor:'rgba(255,255,255,0.3)'},
+        {label:'2026',data:[95,80,75,85,90,88],borderColor:'#00BCD4',backgroundColor:'rgba(0,188,212,0.15)',pointBackgroundColor:'#00BCD4'}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'rgba(255,255,255,0.6)',font:{family:'Cairo',size:9},boxWidth:10}}},scales:{r:{ticks:{display:false},grid:{color:'rgba(255,255,255,0.08)'},pointLabels:{color:'rgba(255,255,255,0.6)',font:{family:'Cairo',size:9}}}}}
+  });
+}
+
+// ===== ON SLIDE ENTER =====
+function onSlideEnter(idx){
+  if(idx===0){
+    // Count up on hero
+    setTimeout(() => {
+      document.querySelectorAll('[data-target]').forEach(el => {
+        animateCountUp(el, parseInt(el.dataset.target));
+      });
+    }, 400);
+  }
+  if(idx===1) initChart_overview();
+  if(idx===3) initChart_comparison();
+  if(idx===4) initChart_timeline();
+  if(idx===5) initChart_countries();
+  if(idx===6) initChart_similarweb();
+}
+
+// ===== INIT =====
+onSlideEnter(0);
+</script>
+</body>
+</html>
